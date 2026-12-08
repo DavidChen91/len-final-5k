@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scene 1 — Cartoon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--k:#1b1b2f;--bang:"Bangers","Impact","Comic Sans MS",sans-serif;--hand:"Patrick Hand","Comic Sans MS","Chalkboard SE",cursive}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#2b2d7a;color:var(--k);font-family:var(--hand);overflow:hidden;cursor:none}body.hud{cursor:default}
+#wrap{position:fixed;inset:0}
+#wrap.shake{animation:shake .8s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translate(-4px,3px)}20%,80%{transform:translate(8px,-5px)}30%,50%,70%{transform:translate(-16px,8px) rotate(-.6deg)}40%,60%{transform:translate(16px,-8px) rotate(.6deg)}}
+svg#art{position:absolute;inset:0;width:100%;height:100%}
+.boil{filter:url(#boil)}
+/* bubbles */
+.bub{position:absolute;background:#fff;border:.7vmin solid var(--k);border-radius:5vmin;padding:2vmin 3.4vmin;font-size:clamp(18px,4.8vmin,68px);line-height:1.1;box-shadow:.9vmin .9vmin 0 var(--k);transform:scale(0);transform-origin:20% 100%;transition:transform .3s cubic-bezier(.2,1.7,.4,1);max-width:60vw;z-index:5}
+.bub.on{transform:scale(1)}
+.bub::after{content:"";position:absolute;left:12%;bottom:-3.6vmin;border:2vmin solid transparent;border-top-color:var(--k);border-left-color:var(--k);transform:skewX(-20deg)}
+.bub b{color:#e63946}.bub i{font-style:normal;color:#1a936f}
+#say{left:8vw;bottom:9vmin}
+#say2{right:7vw;top:10vmin;transform-origin:80% 100%}#say2::after{left:auto;right:14%;transform:skewX(20deg) scaleX(-1)}
+/* burst */
+#burst{position:absolute;left:44%;top:33%;width:min(84vmin,80vw);transform:translate(-50%,-50%) scale(0) rotate(-8deg);transition:transform .28s cubic-bezier(.2,1.8,.4,1);z-index:6;pointer-events:none}
+#burst.on{transform:translate(-50%,-50%) scale(1) rotate(-8deg)}
+#burst text{font-family:var(--bang)}
+#tag{position:absolute;right:8vw;bottom:10vmin;background:#ffd23f;border:.7vmin solid var(--k);border-radius:2vmin;padding:2vmin 3vmin 2.2vmin;font-size:clamp(14px,3.2vmin,46px);line-height:1.15;box-shadow:.9vmin .9vmin 0 var(--k);transform:rotate(5deg) translateY(160%);transition:transform .45s cubic-bezier(.2,1.5,.4,1);z-index:6;text-align:center}
+#tag.on{transform:rotate(5deg)}
+#tag .p{font-family:var(--bang);font-size:2.2em;line-height:1;color:#e63946;letter-spacing:.03em}
+#tag::before{content:"";position:absolute;left:2vmin;top:2vmin;width:2vmin;height:2vmin;border-radius:50%;background:#2b2d7a;border:.5vmin solid var(--k)}
+#title{position:absolute;left:5vmin;top:4vmin;font-family:var(--bang);font-size:clamp(18px,5vmin,72px);color:#ffd23f;-webkit-text-stroke:.35vmin var(--k);paint-order:stroke fill;letter-spacing:.04em;transform:rotate(-3deg);z-index:4}
+#title small{display:block;font-family:var(--hand);font-size:.42em;color:#fff;-webkit-text-stroke:0;letter-spacing:0}
+#cover{position:fixed;inset:0;z-index:12;display:grid;place-items:center;text-align:center;background:#ffd23f}
+body:not([data-phase="cover"]):not([data-phase="standby"]) #cover{display:none}
+#cover h1{font-family:var(--bang);font-weight:400;font-size:clamp(40px,14vmin,210px);line-height:.9;margin:0;color:#e63946;-webkit-text-stroke:.7vmin var(--k);paint-order:stroke fill;transform:rotate(-3deg);letter-spacing:.03em}
+#cover .l{display:inline-block;margin-top:5vmin;background:#fff;border:.6vmin solid var(--k);border-radius:99px;padding:1.2vmin 3.4vmin;font-size:clamp(14px,3.2vmin,44px);box-shadow:.7vmin .7vmin 0 var(--k)}
+#cover .d{opacity:.6;font-size:1.9vmin;margin-top:3vmin}
+#black{position:fixed;inset:0;background:#000;z-index:20;opacity:0;pointer-events:none;transition:opacity .1s}#black.on{opacity:1}
+#hud{position:fixed;left:14px;bottom:14px;z-index:30;font:12px/1.55 ui-monospace,Menlo,monospace;background:#000d;border:1px solid #fff3;border-radius:12px;padding:10px 14px;width:min(500px,94vw);display:none;color:#ccc;white-space:pre-wrap}
+body.hud #hud{display:block}#hud b{color:#fff}#hT{float:right;font-size:28px;font-weight:800;color:#5f9}#hN{color:#fb4}
+.rot{transform-box:fill-box;transform-origin:center;animation:rot .14s linear infinite}@keyframes rot{50%{transform:scaleX(.12)}}
+.landed .rot{animation-duration:1.2s}
+.blinkeye{transform-box:fill-box;transform-origin:center;animation:be 3.4s infinite}@keyframes be{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.tw{animation:tw 1.6s ease-in-out infinite}@keyframes tw{50%{opacity:.3;transform:scale(.7)}}.tw{transform-box:fill-box;transform-origin:center}
+.puff{transform-box:fill-box;transform-origin:center;animation:puff 1.2s ease-out forwards}@keyframes puff{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.8) translateY(-30px);opacity:0}}
+</style>
+</head>
+<body data-phase="cover">
+<div id="wrap">
+<svg id="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="turb" type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter>
+    <radialGradient id="sk" cx=".5" cy="1" r="1.1"><stop offset="0" stop-color="#7b5cff"/><stop offset=".6" stop-color="#3a2f9e"/><stop offset="1" stop-color="#1f1b5c"/></radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sk)"/>
+  <g id="stars"></g>
+  <g class="boil" stroke="#1b1b2f" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <!-- moon friend -->
+    <g id="moon"><circle cx="1290" cy="210" r="110" fill="#ffd23f"/><circle cx="1335" cy="165" r="18" fill="#f4b400" stroke-width="6"/><circle cx="1240" cy="270" r="12" fill="#f4b400" stroke-width="6"/>
+      <g class="blinkeye"><ellipse cx="1262" cy="195" rx="16" ry="22" fill="#fff"/><ellipse cx="1322" cy="195" rx="16" ry="22" fill="#fff"/><circle id="e1" cx="1262" cy="200" r="8" fill="#1b1b2f" stroke="none"/><circle id="e2" cx="1322" cy="200" r="8" fill="#1b1b2f" stroke="none"/></g>
+      <path id="mouth" d="M1262 245 Q1292 268 1322 245" fill="none"/></g>
+    <!-- clouds -->
+    <g id="c1" fill="#fff"><path d="M190 330 q10 -50 60 -40 q20 -40 70 -20 q50 -10 50 40 q40 10 20 50 h-200 q-40 -10 0 -30Z"/></g>
+    <g id="c2" fill="#fff"><path d="M1040 470 q10 -40 50 -32 q16 -32 56 -16 q40 -8 40 32 q32 8 16 40 h-160 q-32 -8 -2 -24Z"/></g>
+    <!-- home planet -->
+    <path d="M-100 900 Q800 480 1700 900Z" fill="#2ec4b6"/>
+    <path d="M250 760 q40 -30 90 0 M1150 730 q50 -30 110 0 M620 830 q60 -30 130 0" fill="none" stroke-width="7"/>
+    <circle cx="420" cy="800" r="34" fill="#1a936f"/><circle cx="1260" cy="820" r="26" fill="#1a936f"/>
+    <!-- pad + flag -->
+    <ellipse cx="800" cy="668" rx="150" ry="26" fill="#fff"/><text x="800" y="682" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="40" fill="#e63946" stroke="none">H</text>
+    <path d="M1030 690 V560" fill="none"/><path d="M1030 560 l110 26 l-110 30Z" fill="#e63946"/>
+    <g transform="translate(360 560) rotate(-5)"><path d="M70 110 V170" fill="none"/><rect x="0" y="0" width="240" height="110" rx="18" fill="#fff"/><text x="120" y="48" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="34" fill="#e63946" stroke="none">WELCOME TO</text><text x="120" y="88" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="36" fill="#1b1b2f" stroke="none">LEN-LAND</text></g>
+  </g>
+  <g id="puffs"></g>
+  <g id="heli"><g class="boil" stroke="#1b1b2f" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-60 -6 L-160 -22 L-164 0 L-60 14Z" fill="#e63946"/><path d="M-176 -50 L-150 -50 L-146 -8 L-170 -8Z" fill="#ffd23f"/>
+    <ellipse cx="0" cy="0" rx="84" ry="56" fill="#e63946"/>
+    <path d="M-10 -48 A70 46 0 0 1 76 8 L-10 8Z" fill="#bdefff"/>
+    <g class="blinkeye"><ellipse cx="16" cy="-14" rx="13" ry="17" fill="#fff" stroke-width="6"/><ellipse cx="50" cy="-12" rx="12" ry="16" fill="#fff" stroke-width="6"/><circle cx="19" cy="-11" r="6" fill="#1b1b2f" stroke="none"/><circle cx="53" cy="-9" r="6" fill="#1b1b2f" stroke="none"/></g>
+    <path id="hm" d="M18 22 Q40 38 62 22" fill="none" stroke-width="6"/>
+    <path d="M-36 54 v20 M36 54 v20 M-70 78 h150" fill="none"/>
+    <path d="M0 -56 V-76" fill="none"/>
+    <rect class="rot" x="-130" y="-84" width="260" height="10" rx="5" fill="#1b1b2f" stroke="none"/>
+  </g></g>
+</svg>
+<div id="title">LEN GREEN AIRLINES<small>Flight 5000 · now with 100% more Len</small></div>
+<div class="bub" id="say"></div><div class="bub" id="say2"></div>
+<svg id="burst" viewBox="-300 -200 600 400"><polygon id="bp" fill="#ffd23f" stroke="#1b1b2f" stroke-width="9" stroke-linejoin="round"/><polygon id="bp2" fill="#e63946" stroke="#1b1b2f" stroke-width="7" stroke-linejoin="round"/>
+  <text id="bt" y="34" text-anchor="middle" font-size="120" fill="#fff" stroke="#1b1b2f" stroke-width="10" paint-order="stroke" letter-spacing="3">BOING!</text><text id="bs" y="86" text-anchor="middle" font-size="20" fill="#1b1b2f" letter-spacing="1"></text></svg>
+<div id="tag"><div>1 television</div><div class="p">$499</div><div>paid with <b>someone else's dime</b></div></div>
+</div>
+<div id="cover"><div><h1>THE UNIVERSE<br>OF LEN GREEN!</h1><div class="l" id="covc">click to start the show</div><div class="d">→ next cue · X rough landing · B blackout · H operator panel · F fullscreen</div></div></div>
+<div id="black"></div>
+<div id="hud"><span id="hT">4:00</span><b id="hS"></b>
+<span id="hN"></span>
+→/space/click next · ← back · X rough landing · B blackout · T timer · R reset · F fullscreen</div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+for(let i=0;i<40;i++){const x=Math.random()*1600,y=Math.random()*520,s=6+Math.random()*12;const p=mk('path',{d:`M${x} ${y-s} L${x+s*.3} ${y-s*.3} L${x+s} ${y} L${x+s*.3} ${y+s*.3} L${x} ${y+s} L${x-s*.3} ${y+s*.3} L${x-s} ${y} L${x-s*.3} ${y-s*.3}Z`,fill:'#fff',class:Math.random()<.6?'tw':''},$('#stars'));p.style.animationDelay=Math.random()*1.6+'s'}
+function star(n,R,r,id){let p='';for(let i=0;i<n*2;i++){const a=i/(n*2)*6.283,q=(i%2?r:R)*(0.9+Math.random()*.2);p+=`${Math.cos(a)*q*1.45},${Math.sin(a)*q} `}$(id).setAttribute('points',p)}
+star(14,190,130,'#bp');star(14,150,112,'#bp2');
+let phase='cover',alt=12000,tApp=0,land=0,rough=false,tt=0,sI=-1;
+function setPhase(p){phase=p;document.body.dataset.phase=p;upd()}
+let ac,mg,nb;
+function A(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=.8;mg.connect(ac.destination);nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(ac.state==='suspended')ac.resume().catch(()=>{});return ac}
+function o(ty,f0,f1,d,v,t=0){const a=A(),x=a.createOscillator(),g=a.createGain();x.type=ty;const s=a.currentTime+t;x.frequency.setValueAtTime(f0,s);x.frequency.exponentialRampToValueAtTime(Math.max(1,f1),s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);x.connect(g);g.connect(mg);x.start(s);x.stop(s+d+.05)}
+function nz(d,v,f){const a=A(),s=a.createBufferSource(),g=a.createGain(),b=a.createBiquadFilter();s.buffer=nb;b.type='highpass';b.frequency.value=f;g.gain.setValueAtTime(v,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d);s.connect(b);b.connect(g);g.connect(mg);s.start();s.stop(a.currentTime+d)}
+const S={pop(){o('sine',500,900,.09,.3)},boing(){o('sine',180,520,.18,.5);o('sine',520,240,.35,.4,.18);o('sine',240,420,.3,.3,.5)},slide(){o('sine',900,200,.6,.3)},thud(){o('sine',140,40,.4,.9)},
+ pow(){nz(.7,.8,1500);o('sine',130,40,.5,.9);for(let i=0;i<8;i++)o('sine',2500+Math.random()*4000,2000,.3,.12,Math.random()*.3)},kaching(){o('sine',1568,1568,.2,.3,.1);o('sine',2093,2093,.7,.3,.22)},
+ womp(){[392,370,349,330].forEach((f,i)=>o('sawtooth',f,f*.97,.38,.2,i*.4))},tada(){[523,659,784,1046].forEach((f,i)=>o('triangle',f,f,.25,.3,i*.1))},down(){o('sawtooth',300,40,.9,.25)},up(){o('sine',200,900,.4,.3)}};
+function say(id,h){const e=$(id);if(!h){e.classList.remove('on');return}e.classList.remove('on');setTimeout(()=>{e.innerHTML=h;e.classList.add('on');S.pop()},e.innerHTML?140:0)}
+function burst(t,s,col){const b=$('#burst');b.classList.remove('on');if(!t)return;$('#bt').textContent=t;$('#bs').textContent=s||'';$('#bp2').setAttribute('fill',col||'#e63946');void b.getBoundingClientRect();b.classList.add('on')}
+function shake(){const w=$('#wrap');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake')}
+function puffs(){const g=$('#puffs');g.innerHTML='';for(let i=0;i<12;i++){const c=mk('circle',{cx:800+(Math.random()-.5)*420,cy:660+Math.random()*20,r:24+Math.random()*36,fill:'#fff',stroke:'#1b1b2f','stroke-width':6,class:'puff'},g);c.style.animationDelay=Math.random()*.2+'s'}}
+const SAY=[[2,'Please remain seated!'],[6,'Attendance: <i>taken ✓</i>'],[9.5,'Cold calls: <i>armed ✓</i>'],[13,'Friends of Len on board: <b>all of them</b>'],[17,'Hovering… waiting for the Commander!']];
+function touch(r){rough=r;land=.001;setPhase('landing');say('#say','')}
+function landed(){setPhase('landed');shake();S.thud();puffs();$('#art').classList.add('landed');if(rough){S.womp();burst('OOF!','rough landing · nobody tell Len','#7b5cff');$('#hm').setAttribute('d','M18 30 Q40 16 62 30')}else{S.boing();setTimeout(S.tada,700);burst('BOING!','we made it · on time, unlike some of you')}
+ $('#mouth').setAttribute('d',rough?'M1262 258 Q1292 238 1322 258':'M1255 240 Q1292 285 1329 240Z');$('#mouth').setAttribute('fill',rough?'none':'#e63946')}
+const CUES=[
+ {n:'Standby',cue:'→ when Mission Control should start (helicopter takes off)',go(){setPhase('standby');$('#covc').textContent='ready when you are!'}},
+ {n:'Approach',cue:'→ the instant the helicopter touches the floor   (X if it crashes)',go(){alt=12000;tApp=0;land=0;sI=-1;burst('');say('#say2','');$('#tag').classList.remove('on');$('#art').classList.remove('landed');setPhase('approach');S.up();if(!tRun&&tLeft===240)timer()}},
+ {n:'Touchdown',cue:'→ as Astronaut 2 says “First rule of this universe…”',go(){touch(false)}},
+ {n:'Rule #1 bubble',cue:'→ the instant the TV is hit',go(){setPhase('law');burst('');say('#say2','<b>Rule #1</b> (from my book):<br>if something isn\'t broken,<br><b>BREAK IT!</b>')}},
+ {n:'SMASH',cue:'→ when lights go off (Astronaut 3: “Second…”)',go(){setPhase('smash');say('#say2','');shake();S.pow();burst('KA-POW!','that TV had it coming','#e63946');setTimeout(()=>{$('#tag').classList.add('on');S.kaching()},1000)}},
+ {n:'BLACKOUT',cue:'→ when room lights come back on',go(){setPhase('dark');S.down();$('#black').classList.add('on');burst('');$('#tag').classList.remove('on')}},
+ {n:'Lights back · end',cue:'(end of demo)',go(){setPhase('restored');$('#black').classList.remove('on');S.up();$('#mouth').setAttribute('d','M1268 252 h48');$('#mouth').setAttribute('fill','none');setTimeout(()=>say('#say2','Uh oh. <b>Rule #2</b> is under review…<br>HR is on the way.'),400)}},
+];
+let ci=-1;function next(){if(ci<CUES.length-1){ci++;CUES[ci].go();upd()}}
+function back(){if(ci<=1)return;ci--;$('#black').classList.remove('on');burst('');say('#say','');say('#say2','');$('#tag').classList.remove('on');if(ci===2){alt=0;land=1;setPhase('landed');burst('BOING!')}else CUES[ci].go();upd()}
+function upd(){$('#hS').textContent=ci<0?'Cover':`[${ci+1}/${CUES.length}] ${CUES[ci].n}`;$('#hN').textContent='\nNEXT '+(ci<0?'→ click':CUES[ci].cue)}
+let tLeft=240,tRun=false,tPrev=0;function timer(r){if(r){tRun=false;tLeft=240;return}tRun=!tRun;tPrev=performance.now()}
+const P0=[-120,230],PC=[560,40],P2=[800,582];const bz=t=>[(1-t)*(1-t)*P0[0]+2*(1-t)*t*PC[0]+t*t*P2[0],(1-t)*(1-t)*P0[1]+2*(1-t)*t*PC[1]+t*t*P2[1]];
+let last=performance.now(),seedT=0,seed=1;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;tt+=dt;seedT+=dt;if(seedT>.14){seedT=0;seed=seed%4+1;$('#turb').setAttribute('seed',seed)}
+ if(tRun){tLeft-=(now-tPrev)/1000;tPrev=now}const s=Math.ceil(Math.abs(tLeft));$('#hT').textContent=(tLeft<0?'−':'')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ if(phase==='approach'){tApp+=dt;alt=300+11700*Math.exp(-tApp/5);let k=-1;SAY.forEach((d,i)=>{if(tApp>=d[0])k=i});if(k!==sI){sI=k;if(k>=0)say('#say',SAY[k][1])}}
+ if(land>0&&land<1){land=Math.min(1,land+dt/1.1);alt=300*(1-land)*(1-land);if(land>=1){alt=0;landed()}}
+ const prog=phase==='cover'||phase==='standby'?0:Math.min(1,.82*(1-(Math.max(alt,300)-300)/11700)+(alt<300?.18*(1-alt/300):0));
+ const[x,y]=bz(prog),hov=land>=1?0:1;
+ $('#heli').setAttribute('transform',`translate(${x+Math.sin(tt*1.2)*14*hov} ${y+Math.sin(tt*2.6)*10*hov}) rotate(${land>=1?(rough?-12:0):6+Math.sin(tt*1.6)*5}) scale(${.5+.5*prog})`);
+ const ex=Math.max(-6,Math.min(6,(x-1290)/120)),ey=Math.max(-6,Math.min(8,(y-200)/60));$('#e1').setAttribute('transform',`translate(${ex} ${ey})`);$('#e2').setAttribute('transform',`translate(${ex} ${ey})`);
+ $('#c1').setAttribute('transform',`translate(${Math.sin(tt*.2)*50} 0)`);$('#c2').setAttribute('transform',`translate(${Math.cos(tt*.17)*60} 0)`);$('#moon').setAttribute('transform',`translate(0 ${Math.sin(tt*.8)*8})`);
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+function first(){A();next()}
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
+ if(['arrowright',' ','pagedown','enter'].includes(k)){e.preventDefault();ci<0?first():next()}
+ else if(['arrowleft','pageup','backspace'].includes(k)){e.preventDefault();back()}
+ else if(k==='x'){if(phase==='approach'){ci=2;touch(true);upd()}}
+ else if(k==='b')$('#black').classList.toggle('on');else if(k==='t')timer();else if(k==='r')timer(true);else if(k==='h')document.body.classList.toggle('hud');
+ else if(k==='f'){document.fullscreenElement?document.exitFullscreen().catch(()=>{}):document.documentElement.requestFullscreen().catch(()=>{})}});
+addEventListener('click',e=>{if(e.target.closest('#hud'))return;ci<0?first():next()});
+addEventListener('contextmenu',e=>{e.preventDefault();back()});upd();
+})();
+</script>
+</body>
+</html>

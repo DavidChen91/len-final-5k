@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Universe of Len Green — Screen</title>
+<meta name="claude:search" content="Projected background for scene one of a live class skit, The Universe of Len Green, drawn as a retro 1960s airline travel poster in cream, orange, mustard and green. A cartoon helicopter flies a dashed path toward a landing pad on a striped planet while an altitude dial winds down. An operator presses arrow keys to trigger touchdown with a passport stamp, a safety-card law, a smashed television with a receipt, a blackout and a please-stand-by card. Sound effects are synthesized; H opens an operator panel with a four-minute timer.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7ecd4;--paper:#efe0bf;--ink:#1e2b3a;--red:#e0502a;--must:#f2b233;--green:#0f5c3d;--teal:#17474d;--teal2:#215f63;
+--disp:"Fredoka","Arial Rounded MT Bold","Avenir Next",system-ui,sans-serif;--script:"Yellowtail","Brush Script MT",cursive}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--teal);color:var(--ink);font-family:var(--disp);overflow:hidden;cursor:none}body.hud{cursor:default}
+#wrap{position:fixed;inset:0}
+#wrap.shake{animation:shake 1.1s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translate(-3px,2px)}20%,80%{transform:translate(6px,-3px)}30%,50%,70%{transform:translate(-12px,6px) rotate(-.4deg)}40%,60%{transform:translate(12px,-6px) rotate(.4deg)}}
+svg#art{position:absolute;inset:0;width:100%;height:100%;display:block}
+body::after{content:"";position:fixed;inset:0;z-index:15;pointer-events:none;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.frame{position:absolute;inset:2.2vmin;border:.9vmin solid var(--cream);border-radius:3vmin;pointer-events:none;z-index:3}
+/* lockup */
+.lock{position:absolute;left:6vmin;top:5.5vmin;z-index:4;color:var(--cream);line-height:1}
+.lock .s{font-family:var(--script);font-size:clamp(22px,6vmin,84px);color:var(--must);transform:rotate(-4deg);display:inline-block;margin-left:-.6vmin}
+.lock .n{font-weight:700;font-size:clamp(18px,4.2vmin,60px);letter-spacing:.06em;margin-top:.4vmin}
+.lock .t{font-weight:500;font-size:clamp(11px,1.9vmin,26px);letter-spacing:.18em;margin-top:1.2vmin;opacity:.85;text-transform:uppercase}
+/* ribbon */
+#rib{position:absolute;left:50%;bottom:6.5vmin;transform:translateX(-50%);z-index:5;background:var(--cream);color:var(--ink);font-weight:700;font-size:clamp(16px,3.6vmin,52px);padding:1.5vmin 4.5vmin 1.7vmin;border-radius:10vmin;box-shadow:0 .9vmin 0 var(--ink);white-space:nowrap;transition:opacity .3s,transform .35s cubic-bezier(.2,1.5,.4,1);opacity:0}
+#rib.on{opacity:1}#rib.pop{transform:translateX(-50%) scale(1.08)}
+#rib b{color:var(--red)}#rib i{font-style:normal;color:var(--green)}
+/* passport stamp */
+#stamp{position:absolute;left:33%;top:40%;z-index:8;width:min(58vmin,620px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(-12deg) scale(2.6);opacity:0;transition:opacity .12s,transform .25s cubic-bezier(.2,1.5,.4,1);pointer-events:none}
+#stamp.on{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}
+#stamp.red text,#stamp.red .sk{fill:var(--red)}#stamp.red circle,#stamp.red path.st{stroke:var(--red)}
+/* cards */
+.card{position:absolute;z-index:7;background:var(--cream);border-radius:3vmin;box-shadow:0 1.2vmin 0 var(--ink),0 3vmin 8vmin #0007;border:.5vmin solid var(--ink);transition:transform .5s cubic-bezier(.2,1.3,.4,1),opacity .3s}
+#law{left:50%;bottom:6vmin;width:min(150vmin,90vw);transform:translate(-50%,130%);display:grid;grid-template-columns:36vmin 1fr;overflow:hidden}
+#law.on{transform:translate(-50%,0)}
+#law .pic{background:var(--must);border-right:.5vmin solid var(--ink);display:grid;place-items:center;position:relative;padding:2vmin}
+#law .pic svg{width:100%;height:auto}
+#law .txt{padding:3vmin 4vmin 3.6vmin}
+#law .k{font-weight:700;letter-spacing:.2em;font-size:clamp(10px,1.8vmin,24px);color:var(--red);text-transform:uppercase}
+#law .v{font-weight:700;font-size:clamp(24px,7vmin,104px);line-height:.98;margin-top:1.2vmin;letter-spacing:-.01em}
+#law .v em{font-style:normal;color:var(--red)}
+#law .f{font-weight:500;font-size:clamp(11px,1.9vmin,26px);margin-top:1.6vmin;opacity:.7}
+#law .ok{position:absolute;right:-1vmin;top:-1vmin;width:16vmin;height:16vmin;border-radius:50%;background:var(--green);color:var(--cream);display:grid;place-items:center;font-size:11vmin;font-weight:700;border:.6vmin solid var(--ink);transform:scale(0) rotate(-30deg);transition:transform .3s cubic-bezier(.2,1.8,.4,1)}
+#law.hit .ok{transform:scale(1) rotate(8deg)}
+#law .tv{transition:transform .15s}#law.hit .tv{transform:rotate(9deg) translate(6px,10px)}
+#law .crk{opacity:0}#law.hit .crk{opacity:1}
+#law.hit .ham{transform:rotate(58deg)}#law .ham{transform-origin:92px 150px;transition:transform .12s ease-in}
+#rcpt{right:7vmin;top:9vmin;width:min(52vmin,560px);padding:3vmin 3.4vmin 4vmin;transform:translateX(140%) rotate(4deg);font-family:ui-monospace,Menlo,Consolas,monospace;border-radius:1vmin 1vmin 0 0;background:#fffaf0}
+#rcpt.on{transform:translateX(0) rotate(4deg)}
+#rcpt::after{content:"";position:absolute;left:-.5vmin;right:-.5vmin;bottom:-2vmin;height:2.2vmin;background:linear-gradient(135deg,#fffaf0 50%,transparent 50%) 0 0/2.2vmin 2.2vmin,linear-gradient(225deg,#fffaf0 50%,transparent 50%) 0 0/2.2vmin 2.2vmin}
+#rcpt h4{margin:0;text-align:center;font:700 clamp(13px,2.6vmin,36px)/1 var(--disp);letter-spacing:.08em}
+#rcpt .ln{display:flex;justify-content:space-between;font-size:clamp(11px,2.1vmin,28px);margin-top:1.4vmin}
+#rcpt hr{border:0;border-top:.3vmin dashed var(--ink);margin:1.8vmin 0 0}
+#rcpt .big{font:700 clamp(15px,3.2vmin,44px)/1.1 var(--disp);color:var(--red);margin-top:1.6vmin;text-align:center}
+#rcpt .sm{text-align:center;font-size:clamp(9px,1.5vmin,20px);margin-top:1.4vmin;opacity:.65}
+#stand{left:50%;top:50%;transform:translate(-50%,-50%) scale(0);padding:5vmin 8vmin;text-align:center;background:var(--cream)}
+#stand.on{transform:translate(-50%,-50%) scale(1)}
+#stand .a{font-family:var(--script);font-size:clamp(20px,5vmin,70px);color:var(--red)}
+#stand .b{font-weight:700;font-size:clamp(30px,9vmin,130px);line-height:1}
+#stand .c{font-weight:500;font-size:clamp(13px,2.6vmin,36px);margin-top:1.6vmin}
+#stand .c b{color:var(--red)}
+/* cover */
+#cover{position:fixed;inset:0;z-index:12;display:grid;place-items:center;text-align:center;background:var(--cream);transition:opacity .7s}
+body:not([data-phase="cover"]):not([data-phase="standby"]) #cover{opacity:0;pointer-events:none}
+#cover .s{font-family:var(--script);font-size:clamp(26px,7vmin,100px);color:var(--red);transform:rotate(-4deg)}
+#cover h1{font-weight:700;font-size:clamp(34px,11vmin,170px);line-height:.92;margin:1vmin 0 0;color:var(--green);letter-spacing:-.01em}
+#cover .l{display:inline-block;margin-top:4vmin;background:var(--ink);color:var(--cream);font-weight:700;letter-spacing:.2em;font-size:clamp(11px,2.2vmin,30px);padding:1.4vmin 3.4vmin;border-radius:10vmin}
+#cover .d{font-weight:500;opacity:.5;font-size:1.6vmin;margin-top:2.4vmin;letter-spacing:.06em}
+#black{position:fixed;inset:0;background:#000;z-index:20;opacity:0;pointer-events:none;transition:opacity .12s}#black.on{opacity:1}
+#flash{position:fixed;inset:0;background:#fff;z-index:19;opacity:0;pointer-events:none}#flash.on{animation:fl .45s ease-out}@keyframes fl{0%{opacity:1}100%{opacity:0}}
+#hud{position:fixed;left:14px;bottom:14px;z-index:30;font:12px/1.55 ui-monospace,Menlo,monospace;background:#000d;border:1px solid #fff3;border-radius:12px;padding:10px 14px;width:min(500px,94vw);display:none;color:#ccc;white-space:pre-wrap}
+body.hud #hud{display:block}#hud b{color:#fff}#hT{float:right;font-size:28px;font-weight:800;color:#5f9}#hN{color:#fb4}
+.spin{transform-box:fill-box;transform-origin:center;animation:rot .12s linear infinite}@keyframes rot{50%{transform:scaleX(.15)}}
+.landed .spin{animation-duration:.9s}
+.tw{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.35}}
+.puff{transform-box:fill-box;transform-origin:center;animation:puff 1.6s ease-out forwards}@keyframes puff{0%{transform:scale(.2);opacity:.95}100%{transform:scale(1.9) translateY(-30px);opacity:0}}
+</style>
+</head>
+<body data-phase="cover">
+<div id="wrap">
+<svg id="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123a40"/><stop offset="1" stop-color="#2a6e6c"/></linearGradient>
+    <clipPath id="pc"><circle cx="1270" cy="235" r="118"/></clipPath>
+    <clipPath id="gc"><circle cx="800" cy="1760" r="1160"/></clipPath>
+    <symbol id="star" viewBox="-10 -10 20 20"><path d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z" fill="#f7ecd4"/></symbol>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <g id="rays" opacity=".09" fill="#f7ecd4"></g>
+  <g id="stars"></g>
+  <!-- destination planet in the sky -->
+  <g>
+    <ellipse cx="1270" cy="235" rx="215" ry="46" fill="none" stroke="#f7ecd4" stroke-width="9" transform="rotate(-18 1270 235)" opacity=".9"/>
+    <circle cx="1270" cy="235" r="118" fill="#f2b233"/>
+    <g clip-path="url(#pc)"><rect x="1140" y="170" width="260" height="26" fill="#e0502a"/><rect x="1140" y="232" width="260" height="16" fill="#e0502a" opacity=".8"/><rect x="1140" y="285" width="260" height="34" fill="#c9431f"/><g id="lenslot"></g><circle cx="1320" cy="275" r="150" fill="#1e2b3a" opacity=".16"/></g>
+    <path d="M1066 302 A215 46 -18 0 0 1474 168" fill="none" stroke="#f7ecd4" stroke-width="9" opacity=".9"/>
+    <circle cx="1270" cy="235" r="118" fill="none" stroke="#1e2b3a" stroke-width="6"/>
+  </g>
+  <!-- clouds -->
+  <g fill="#f7ecd4" opacity=".92"><g id="c1"><rect x="180" y="330" width="240" height="44" rx="22"/><rect x="230" y="302" width="130" height="44" rx="22"/></g><g id="c2"><rect x="1080" y="455" width="210" height="38" rx="19"/><rect x="1130" y="430" width="110" height="38" rx="19"/></g></g>
+  <!-- flight path -->
+  <path id="path" d="M-90 250 Q 560 60 800 540" fill="none" stroke="#f7ecd4" stroke-width="6" stroke-dasharray="4 20" stroke-linecap="round" opacity=".75"/>
+  <!-- ground: the planet we land on -->
+  <circle cx="800" cy="1760" r="1160" fill="#e0502a"/>
+  <g clip-path="url(#gc)"><path d="M-400 760 Q800 640 2000 760 V820 Q800 700 -400 820Z" fill="#c9431f"/><path d="M-400 850 Q800 740 2000 850 V1000 H-400Z" fill="#b83a19"/></g>
+  <circle cx="800" cy="1760" r="1160" fill="none" stroke="#1e2b3a" stroke-width="6"/>
+  <!-- pad -->
+  <ellipse cx="800" cy="606" rx="130" ry="20" fill="#f7ecd4" stroke="#1e2b3a" stroke-width="6"/><text x="800" y="616" text-anchor="middle" font-family="Fredoka,Arial Rounded MT Bold,sans-serif" font-weight="700" font-size="30" fill="#e0502a">H</text>
+  <!-- welcome sign -->
+  <g transform="translate(1040 500) rotate(4)"><rect x="110" y="96" width="12" height="60" fill="#1e2b3a"/><rect x="250" y="96" width="12" height="52" fill="#1e2b3a"/><rect x="0" y="0" width="372" height="104" rx="16" fill="#f7ecd4" stroke="#1e2b3a" stroke-width="6"/><text x="186" y="36" text-anchor="middle" font-family="Yellowtail,cursive" font-size="34" fill="#e0502a">Welcome to</text><text x="186" y="68" text-anchor="middle" font-family="Fredoka,Arial Rounded MT Bold,sans-serif" font-weight="700" font-size="25" fill="#0f5c3d">THE UNIVERSE OF LEN GREEN</text><text x="186" y="91" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="500" font-size="16" fill="#1e2b3a">POP. 1 · FRIENDS: EVERYONE</text></g>
+  <!-- windsock -->
+  <g transform="translate(520 508)"><rect x="0" y="0" width="8" height="100" fill="#1e2b3a"/><g id="sock"><path d="M8 4 L92 14 L92 32 L8 40Z" fill="#f7ecd4" stroke="#1e2b3a" stroke-width="5"/><path d="M30 7 L52 10 L52 36 L30 38Z M72 12 L92 14 L92 32 L72 34Z" fill="#e0502a"/></g></g>
+  <g id="puffs"></g>
+  <!-- helicopter -->
+  <g id="heli"><g id="heliIn">
+    <rect x="-150" y="-20" width="110" height="12" rx="6" fill="#f2b233" stroke="#1e2b3a" stroke-width="5"/>
+    <path d="M-158 -44 L-140 -44 L-132 -8 L-150 -8Z" fill="#e0502a" stroke="#1e2b3a" stroke-width="5"/>
+    <ellipse cx="0" cy="0" rx="74" ry="46" fill="#f2b233" stroke="#1e2b3a" stroke-width="6"/>
+    <path d="M10 -40 A66 40 0 0 1 68 4 L10 4Z" fill="#bfe6e0" stroke="#1e2b3a" stroke-width="5"/>
+    <circle cx="34" cy="-12" r="11" fill="#f7ecd4" stroke="#1e2b3a" stroke-width="4"/><path d="M24 -18 h20" stroke="#1e2b3a" stroke-width="5"/>
+    <rect x="-62" y="6" width="96" height="12" fill="#0f5c3d"/><text x="-14" y="17" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="12" fill="#f7ecd4">LEN AIR</text>
+    <path d="M-34 44 v18 M34 44 v18 M-62 64 h130 q10 0 14 -8" fill="none" stroke="#1e2b3a" stroke-width="6" stroke-linecap="round"/>
+    <rect x="-5" y="-62" width="10" height="18" fill="#1e2b3a"/>
+    <rect class="spin" x="-120" y="-68" width="240" height="9" rx="4.5" fill="#1e2b3a"/>
+    <rect class="spin" x="-172" y="-48" width="44" height="7" rx="3.5" fill="#1e2b3a" style="animation-duration:.09s"/>
+  </g></g>
+  <!-- altitude dial -->
+  <g id="dial" transform="translate(190 705)">
+    <circle r="118" fill="#f7ecd4" stroke="#1e2b3a" stroke-width="7"/><circle r="100" fill="none" stroke="#1e2b3a" stroke-width="2" opacity=".35"/>
+    <g id="ticks"></g>
+    <text y="-38" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="17" letter-spacing="3" fill="#e0502a">ALTITUDE</text>
+    <text id="altn" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="34" fill="#1e2b3a">12,000</text>
+    <text y="82" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="500" font-size="13" fill="#1e2b3a" opacity=".6">FEET ABOVE LEN</text>
+    <g id="needle"><path d="M-7 14 L0 -92 L7 14Z" fill="#e0502a" stroke="#1e2b3a" stroke-width="3"/></g><circle r="11" fill="#1e2b3a"/>
+  </g>
+</svg>
+<div class="frame"></div>
+<div class="lock"><span class="s">Fly</span><div class="n">LEN GREEN AIRLINES</div><div class="t">Flight 5000 · Nonstop to the Universe of Len Green</div></div>
+<div id="rib"></div>
+<svg id="stamp" viewBox="-200 -200 400 400"><circle r="194" fill="#f7ecd4" stroke="none"/><circle r="188" fill="none" stroke="#0f5c3d" stroke-width="12"/><circle r="150" fill="none" stroke="#0f5c3d" stroke-width="4"/>
+  <path id="arcT" d="M-166 0 A166 166 0 0 1 166 0" fill="none"/><path id="arcB" d="M-172 0 A172 172 0 0 0 172 0" fill="none"/>
+  <text font-family="Fredoka,sans-serif" font-weight="700" font-size="20" letter-spacing="2" fill="#0f5c3d"><textPath href="#arcT" startOffset="50%" text-anchor="middle">UNIVERSE OF LEN GREEN · IMMIGRATION</textPath></text>
+  <text font-family="Fredoka,sans-serif" font-weight="700" font-size="22" letter-spacing="5" fill="#0f5c3d"><textPath href="#arcB" startOffset="50%" text-anchor="middle" id="stB">★ 09 DEC 2026 · FLIGHT 5000 ★</textPath></text>
+  <text id="stM" y="18" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="74" fill="#0f5c3d">ARRIVED</text>
+  <text id="stS" y="58" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" letter-spacing="4" fill="#0f5c3d">ADMITTED · NO REFUNDS</text>
+  <path class="st" d="M-120 -44 h240" stroke="#0f5c3d" stroke-width="5"/></svg>
+<div class="card" id="law">
+  <div class="pic"><svg viewBox="0 0 300 240">
+    <g class="tv"><rect x="150" y="96" width="126" height="90" rx="12" fill="#f7ecd4" stroke="#1e2b3a" stroke-width="7"/><rect x="164" y="110" width="76" height="62" rx="6" fill="#215f63" stroke="#1e2b3a" stroke-width="5"/><circle cx="258" cy="124" r="6" fill="#1e2b3a"/><circle cx="258" cy="146" r="6" fill="#1e2b3a"/><path d="M186 96 L170 66 M226 96 L246 62" stroke="#1e2b3a" stroke-width="6" stroke-linecap="round"/><path d="M176 186 v16 M250 186 v16" stroke="#1e2b3a" stroke-width="7" stroke-linecap="round"/><path class="crk" d="M202 110 l-10 22 14 6 -12 34 M202 110 l16 18 -6 14 20 12 M190 132 l-26 6" fill="none" stroke="#f7ecd4" stroke-width="5" stroke-linejoin="round"/></g>
+    <circle cx="70" cy="62" r="24" fill="#1e2b3a"/><path d="M70 90 v70 M70 160 l-22 56 M70 160 l22 56 M70 108 l-30 30" stroke="#1e2b3a" stroke-width="13" stroke-linecap="round" fill="none"/>
+    <g class="ham"><path d="M74 110 L92 150" stroke="#1e2b3a" stroke-width="13" stroke-linecap="round"/><path d="M92 150 L110 60" stroke="#e0502a" stroke-width="9" stroke-linecap="round"/><rect x="88" y="34" width="46" height="30" rx="5" fill="#1e2b3a" transform="rotate(11 111 49)"/></g>
+  </svg><div class="ok">✓</div></div>
+  <div class="txt"><div class="k">Safety information · Law Nº 1 · from Len's book</div><div class="v">If something isn't broken, <em>break it.</em></div><div class="f">Please review this card before takeoff. Too late.</div></div>
+</div>
+<div class="card" id="rcpt"><h4>LEN GREEN AIRLINES</h4><div class="sm">IN-FLIGHT DAMAGES · SEAT 1A</div><hr><div class="ln"><span>1 × TELEVISION</span><span>$499.00</span></div><div class="ln"><span>1 × DIGNITY</span><span>$0.00</span></div><hr><div class="ln"><b>TOTAL</b><b>$499.00</b></div><div class="big">PAID WITH:<br>SOMEONE ELSE'S DIME</div><div class="sm">THANK YOU FOR BREAKING WITH US</div></div>
+<div class="card" id="stand"><div class="a">Law Nº 2 is</div><div class="b">UNDER REVIEW</div><div class="c">Please stand by. <b>HR has been notified.</b></div></div>
+</div>
+<div id="cover"><div><div class="s">Now boarding</div><h1>THE UNIVERSE<br>OF LEN GREEN</h1><div class="l" id="covc">CLICK TO OPEN THE GATE</div><div class="d">→ next cue · X rough landing · B blackout · H operator panel · F fullscreen</div></div></div>
+<div id="flash"></div><div id="black"></div>
+<div id="hud"><span id="hT">4:00</span><b id="hS"></b>
+<span id="hN"></span>
+→/space/click next · ← back · X rough landing (instead of →)
+B blackout · V replay Mission Control · T timer · R reset · F fullscreen
+3 rumble · 4 crash · 5 ding</div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+// decoration
+for(let i=0;i<24;i++){const a=i/24*Math.PI*2;mk('path',{d:`M800 620 L${800+Math.cos(a)*1800} ${620+Math.sin(a)*1800} L${800+Math.cos(a+.13)*1800} ${620+Math.sin(a+.13)*1800}Z`},$('#rays'))}
+for(let i=0;i<46;i++){const s=8+Math.random()*20;const u=mk('use',{href:'#star',x:Math.random()*1600-s/2,y:Math.random()*470-s/2,width:s,height:s,class:Math.random()<.5?'tw':''},$('#stars'));u.style.animationDelay=Math.random()*2+'s'}
+for(let i=0;i<=12;i++){const a=(-130+i*260/12)*Math.PI/180;mk('path',{d:`M${Math.sin(a)*88} ${-Math.cos(a)*88} L${Math.sin(a)*102} ${-Math.cos(a)*102}`,stroke:'#1e2b3a','stroke-width':i%3?3:6,'stroke-linecap':'round'},$('#ticks'));if(!(i%3)){const t=mk('text',{x:Math.sin(a)*70,y:-Math.cos(a)*70+6,'text-anchor':'middle','font-family':'Fredoka,sans-serif','font-weight':700,'font-size':16,fill:'#1e2b3a'},$('#ticks'));t.textContent=i}}
+{const im=new Image();im.onload=()=>mk('image',{href:'assets/img/len.jpg',x:1152,y:117,width:236,height:236,preserveAspectRatio:'xMidYMid slice'},$('#lenslot'));im.src='assets/img/len.jpg'}
+
+let phase='cover',alt=12000,tApp=0,land=0,rough=false,tt=0,ribI=-1;
+function setPhase(p){phase=p;document.body.dataset.phase=p;upd()}
+/* audio */
+let ac,mg,nb,eng=null;
+function A(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=.9;mg.connect(ac.destination);nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(ac.state==='suspended')ac.resume().catch(()=>{});return ac}
+function env(g,t,a,h,d,p){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(p,t+a);g.gain.setValueAtTime(p,t+a+h);g.gain.exponentialRampToValueAtTime(.0001,t+a+h+d)}
+function osc(ty,f0,f1,dur,p,t,a=.005){const o=A().createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(1,f1),t+dur);o.connect(g);g.connect(mg);env(g,t,a,dur*.3,dur*.7,p);o.start(t);o.stop(t+dur+.2)}
+function noi(dur,p,t,fl,a=.005){const s=A().createBufferSource(),g=ac.createGain();s.buffer=nb;s.loop=true;let n=s;if(fl){const b=ac.createBiquadFilter();b.type=fl.t;b.frequency.setValueAtTime(fl.f,t);if(fl.f1)b.frequency.exponentialRampToValueAtTime(fl.f1,t+dur);b.Q.value=fl.q||1;s.connect(b);n=b}n.connect(g);g.connect(mg);env(g,t,a,dur*.2,dur*.8,p);s.start(t);s.stop(t+dur+.3)}
+const S={
+ rumble(){const t=A().currentTime;noi(4.5,1.3,t,{t:'lowpass',f:75,f1:38,q:.9},.2);osc('sine',46,28,4.5,1,t,.15);osc('sine',61,33,4,.55,t+.2,.3)},
+ thud(){const t=A().currentTime;osc('sine',150,30,.7,1,t);noi(.25,.8,t,{t:'lowpass',f:500})},
+ stamp(){const t=A().currentTime;osc('sine',120,45,.25,1,t);noi(.08,.7,t,{t:'lowpass',f:900})},
+ crash(){const t=A().currentTime;noi(1,.95,t,{t:'highpass',f:1800,q:.5});osc('sine',120,35,.5,.9,t);for(let i=0;i<12;i++)osc('sine',2500+Math.random()*4500,1800+Math.random()*3000,.22+Math.random()*.5,.16,t+Math.random()*.5)},
+ ding(){const t=A().currentTime;osc('sine',880,880,.5,.25,t);osc('sine',1320,1320,.7,.2,t+.09)},
+ chime(){const t=A().currentTime;osc('sine',659,659,1.1,.45,t);osc('sine',523,523,1.5,.45,t+.5)},
+ kaching(){const t=A().currentTime;noi(.5,.3,t,{t:'bandpass',f:3000,q:2});osc('sine',1568,1568,.25,.3,t+.35);osc('sine',2093,2093,.9,.35,t+.47)},
+ slide(){const t=A().currentTime;osc('sine',300,700,.35,.2,t)},
+ down(){const t=A().currentTime;osc('sawtooth',220,30,1.2,.3,t)},
+ up(){const t=A().currentTime;osc('sine',200,800,.5,.25,t);osc('sine',1200,1200,.6,.15,t+.45)},
+};
+function engine(on){if(eng){const e=eng;e.g.gain.cancelScheduledValues(ac.currentTime);e.g.gain.setTargetAtTime(.0001,ac.currentTime,.5);setTimeout(()=>e.n.forEach(x=>{try{x.stop()}catch(_){}}),2500);eng=null}if(!on)return;A();const g=ac.createGain();g.gain.value=.0001;g.connect(mg);const s=ac.createBufferSource();s.buffer=nb;s.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=420;const am=ac.createGain();am.gain.value=.5;const lfo=ac.createOscillator();lfo.type='sawtooth';lfo.frequency.value=13;const lg=ac.createGain();lg.gain.value=.5;lfo.connect(lg);lg.connect(am.gain);s.connect(lp);lp.connect(am);am.connect(g);s.start();lfo.start();g.gain.setTargetAtTime(.26,ac.currentTime,1.2);eng={g,n:[s,lfo]}}
+const MC='Ladies and gentlemen, please remain seated. We are now landing in the Universe of Len Green.';
+const mcFile=new Audio();let mcOK=false;mcFile.addEventListener('canplaythrough',()=>mcOK=true,{once:true});mcFile.src='assets/voice/landing.mp3';
+function speak(){A();S.chime();setTimeout(()=>{if(mcOK){mcFile.currentTime=0;mcFile.play().catch(()=>{});return}if(!('speechSynthesis'in window))return;const u=new SpeechSynthesisUtterance(MC);u.rate=.86;u.pitch=.7;const vs=speechSynthesis.getVoices();const v=vs.find(v=>/en[-_]US/i.test(v.lang)&&/Google US|Samantha|Alex|Aaron|Microsoft (David|Mark|Guy)/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)},1500)}
+if('speechSynthesis'in window)speechSynthesis.getVoices();
+/* ui */
+const RIB=['Seatbelts fastened <i>✓</i>','Tray tables up <i>✓</i>','Attendance taken <i>✓</i>','Cold calls armed <i>✓</i>','Laptops closed <i>✓</i> (sure)','Friends of Len on board: <b>all of them</b>','Holding at 300 ft for the Commander…'];
+function rib(h){const r=$('#rib');if(!h){r.classList.remove('on');return}r.innerHTML=h;r.classList.add('on','pop');setTimeout(()=>r.classList.remove('pop'),180)}
+function shake(){const w=$('#wrap');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake')}
+function puffs(){const g=$('#puffs');g.innerHTML='';for(let i=0;i<14;i++){const c=mk('circle',{cx:800+(Math.random()-.5)*420,cy:600+Math.random()*24,r:22+Math.random()*40,fill:'#f7ecd4',class:'puff'},g);c.style.animationDelay=Math.random()*.25+'s'}}
+function touchdown(r){rough=r;land=.0001;setPhase('landing');rib('')}
+function onLanded(){engine(false);shake();(rough?S.thud:S.rumble)();if(rough)S.rumble();puffs();$('#art').classList.add('landed');
+ const st=$('#stamp');st.classList.toggle('red',rough);$('#stM').textContent=rough?'OUCH':'ARRIVED';$('#stM').setAttribute('font-size',rough?96:74);$('#stS').textContent=rough?'ROUGH LANDING · DON\'T TELL LEN':'ADMITTED · NO REFUNDS';
+ setTimeout(()=>{st.classList.add('on');S.stamp()},650);
+ setTimeout(()=>rib(rough?'Incident filed under <b>“turbulence.”</b>':'Arrived on time. <b>Unlike some of you.</b>'),1700);setPhase('landed')}
+const CUES=[
+ {n:'Standby (gate open)',cue:'→ when Mission Control should start (helicopter takes off)',go(){setPhase('standby');$('#covc').textContent='READY FOR DEPARTURE'}},
+ {n:'Approach · helicopter flying',cue:'→ the instant the helicopter touches the floor   (X if it crashes)',go(){alt=12000;tApp=0;land=0;ribI=-1;$('#art').classList.remove('landed');$('#stamp').classList.remove('on');setPhase('approach');engine(true);speak();if(!tRun&&tLeft===240)timer()}},
+ {n:'Touchdown',cue:'→ as Astronaut 2 starts “First rule of this universe…”',go(){touchdown(false)}},
+ {n:'Law Nº 1 safety card',cue:'→ the instant the TV is hit',go(){setPhase('law');$('#stamp').classList.remove('on');rib('');$('#law').classList.add('on');S.slide()}},
+ {n:'SMASH',cue:'→ when lights go off (Astronaut 3: “Second…”)',go(){setPhase('smash');$('#law').classList.add('hit');S.crash();shake();const fl=$('#flash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');setTimeout(()=>{$('#rcpt').classList.add('on');S.kaching()},1000)}},
+ {n:'BLACKOUT (flashlight bit)',cue:'→ when room lights come back on',go(){setPhase('dark');S.down();$('#black').classList.add('on');$('#law').classList.remove('on','hit');$('#rcpt').classList.remove('on')}},
+ {n:'Lights restored · end of scene 1',cue:'(end of demo)',go(){setPhase('restored');$('#black').classList.remove('on');S.up();setTimeout(()=>$('#stand').classList.add('on'),300)}},
+];
+let ci=-1;
+function next(){if(ci<CUES.length-1){ci++;CUES[ci].go();upd()}}
+function back(){if(ci<=1)return;ci--;$('#black').classList.remove('on');$('#stand').classList.remove('on');$('#rcpt').classList.remove('on');$('#law').classList.remove('on','hit');$('#stamp').classList.remove('on');rib('');if(ci===1)CUES[1].go();else if(ci===2){alt=0;land=1;setPhase('landed');$('#stamp').classList.add('on')}else if(ci===4){$('#law').classList.add('on');CUES[4].go()}else CUES[ci].go();upd()}
+function upd(){$('#hS').textContent=ci<0?'Cover':`[${ci+1}/${CUES.length}] ${CUES[ci].n}`;$('#hN').textContent='\nNEXT '+(ci<0?'→ click to open the gate':CUES[ci].cue)}
+let tLeft=240,tRun=false,tPrev=0;function timer(r){if(r){tRun=false;tLeft=240;return}tRun=!tRun;tPrev=performance.now()}
+/* loop */
+const P0=[-90,250],PC=[560,60],P2=[800,540];const bz=t=>[(1-t)*(1-t)*P0[0]+2*(1-t)*t*PC[0]+t*t*P2[0],(1-t)*(1-t)*P0[1]+2*(1-t)*t*PC[1]+t*t*P2[1]];
+let last=performance.now(),la=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;tt+=dt;
+ if(tRun){tLeft-=(now-tPrev)/1000;tPrev=now}const s=Math.ceil(Math.abs(tLeft));$('#hT').textContent=(tLeft<0?'−':'')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('#hT').style.color=tLeft<0?'#f44':tLeft<30?'#fb4':'';
+ if(phase==='approach'){tApp+=dt;alt=300+11700*Math.exp(-tApp/5);const k=Math.min(RIB.length-1,Math.floor((tApp-2.5)/2.4));if(k>=0&&k!==ribI){ribI=k;rib(RIB[k])}}
+ if(land>0&&land<1){land=Math.min(1,land+dt/1.3);la=alt;alt=300*(1-land)*(1-land);if(land>=1){alt=0;onLanded()}}
+ const prog=phase==='cover'||phase==='standby'?0:Math.min(1,.84*(1-(Math.max(alt,300)-300)/11700)+(alt<300?.16*(1-alt/300):0));
+ const e=prog<.84?prog:prog;const[x,y]=bz(e);const hov=land>=1?0:1;const bob=Math.sin(tt*2.2)*7*hov,sway=Math.sin(tt*1.1)*10*hov;
+ const tilt=land>=1?(rough?-9:0):8+Math.sin(tt*1.4)*3;
+ $('#heli').setAttribute('transform',`translate(${x+sway} ${y+bob-4}) rotate(${tilt}) scale(${.55+.45*e})`);
+ $('#needle').setAttribute('transform',`rotate(${-130+260*alt/12000})`);$('#altn').textContent=Math.round(alt/10)*10>999?(Math.round(alt/10)*10).toLocaleString('en-US'):Math.round(alt);
+ $('#sock').setAttribute('transform',`rotate(${Math.sin(tt*3)*4+(hov?Math.sin(tt*9)*2:0)} 8 22)`);
+ $('#c1').setAttribute('transform',`translate(${Math.sin(tt*.15)*40} 0)`);$('#c2').setAttribute('transform',`translate(${Math.cos(tt*.12)*50} 0)`);
+ $('#rays').setAttribute('transform',`rotate(${tt*1.5} 800 620)`);
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+function first(){A();if(document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});next()}
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
+ if(['arrowright',' ','pagedown','enter'].includes(k)){e.preventDefault();ci<0?first():next()}
+ else if(['arrowleft','pageup','backspace'].includes(k)){e.preventDefault();back()}
+ else if(k==='x'){if(phase==='approach'){ci=2;touchdown(true);upd()}}
+ else if(k==='b')$('#black').classList.toggle('on');else if(k==='v')speak();else if(k==='t')timer();else if(k==='r')timer(true);
+ else if(k==='h')document.body.classList.toggle('hud');
+ else if(k==='f'){document.fullscreenElement?document.exitFullscreen().catch(()=>{}):document.documentElement.requestFullscreen().catch(()=>{})}
+ else if(k==='3')S.rumble();else if(k==='4')S.crash();else if(k==='5')S.ding()});
+addEventListener('click',e=>{if(e.target.closest('#hud'))return;ci<0?first():next()});
+addEventListener('contextmenu',e=>{e.preventDefault();back()});
+upd();
+})();
+</script>
+</body>
+</html>
