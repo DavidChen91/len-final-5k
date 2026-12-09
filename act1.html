@@ -112,10 +112,11 @@ body.xed #bf .x{opacity:1;transform:scale(1);transition:transform .22s cubic-bez
 #bf .ph.none img{display:none}#bf .ph.none::after{content:"assets/img/boyfriend.jpg";display:grid;place-content:center;height:100%;color:#888;font:600 2.4vmin ui-monospace,monospace}
 #bf .lb{font-family:var(--meme);font-size:min(13vmin,8vw);color:#ffd60a;-webkit-text-stroke:.45vmin #000;paint-order:stroke fill;text-shadow:0 .6vmin 0 #000}
 body[data-p="s7v"] #slot.on{display:grid}
-#wall{position:absolute;inset:0;background:#0b0d14;display:none;grid-template-columns:repeat(var(--c,5),1fr);gap:.8vmin;padding:.8vmin;overflow:hidden}
-body[data-p="ty"] #wall{display:grid}
-#wall img{width:100%;height:100%;object-fit:cover;min-height:0;border-radius:.8vmin;opacity:0;transform:scale(.6) rotate(var(--r));animation:pin .45s cubic-bezier(.2,1.5,.4,1) forwards;animation-delay:var(--d)}
-@keyframes pin{to{opacity:1;transform:scale(1) rotate(var(--r))}}
+#wall{position:absolute;inset:0;background:#0b0d14;display:none;gap:1.2vmin;padding:0 1.2vmin;overflow:hidden}
+body[data-p="ty"] #wall{display:flex}
+#wall .col{flex:1;min-width:0;display:flex;flex-direction:column;gap:1.2vmin;height:max-content;animation:slide var(--t) linear infinite;will-change:transform}
+#wall img{width:100%;display:block;border-radius:1vmin;margin-bottom:0}
+@keyframes slide{from{transform:translateY(-50%)}to{transform:translateY(0)}}
 #ty{background:none}#ty span{background:#0005;padding:1vmin 4vmin;border-radius:2vmin}
 body[data-p="home"] #cc{opacity:1}
 #west{position:absolute;inset:0;opacity:0;transition:opacity .25s;overflow:hidden;background:linear-gradient(#2b1055 0%,#7a1f5c 28%,#e2582a 55%,#ffb347 72%,#ffd98a 82%)}
@@ -426,7 +427,7 @@ function cabletron(){setP('s7v');vB.currentTime=0;showV(vB);slot(noB,'CABLETRON 
 function earth7(){setP('s7e');vB.pause();slot(false);prime();showV(vE)}
 function home(){auto.push(setTimeout(()=>{if(phase==='home')thanks()},4800));setP('home');setTimeout(()=>{cc('[MISSION CONTROL] Mission complete. Welcome home.');if(!('speechSynthesis'in window))return;const u=new SpeechSynthesisUtterance('Mission complete. Welcome home.');u.rate=.9;const v=pickVoice();if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)},700)}
 const PHOTOS=Array.from({length:43},(_,i)=>String(i+1).padStart(2,'0')+'.jpg');
-function thanks(){setP('ty');cc('');const w=$('#wall');if(PHOTOS.length){showV(null);const n=PHOTOS.length,c=Math.ceil(Math.sqrt(n*16/9));w.style.setProperty('--c',c);w.style.gridTemplateRows=`repeat(${Math.ceil(n/c)},1fr)`;w.innerHTML=PHOTOS.map((f,i)=>`<img src="assets/img/class/${f}" style="--r:${(i*37%7-3)}deg;--d:${(i*.05).toFixed(2)}s" alt="">`).join('')}else w.style.display='none'}
+function thanks(){setP('ty');cc('');const w=$('#wall');showV(null);const C=4,cols=Array.from({length:C},()=>[]);PHOTOS.forEach((f,i)=>cols[i%C].push(f));w.innerHTML=cols.map((c,k)=>{const h=c.map(f=>`<img src="assets/img/class/${f}" alt="">`).join('');return `<div class="col" style="--t:${[46,38,52,42][k]}s;padding-bottom:1.2vmin">${h}${h}</div>`}).join('')}
 function jungle(){more=0;meme('');setP('s4j')}
 function shout(){more=MORE.length;MORE.forEach((w,i)=>auto.push(setTimeout(()=>{if(phase!=='s4j')return;meme(w);const t=A().currentTime;osc('sawtooth',110,70,.35,.5,t);noi(.3,.5,t,{t:'lowpass',f:400})},i*1300)))}
 function dime(){meme('');setP('s4d');auto.push(setTimeout(()=>{if(phase==='s4d')lgrac()},4500))}
