@@ -341,7 +341,7 @@ body.hud #hud{display:block}#hud b{color:#fb4}
 <div id="cover"><div><h1>The Universe<br>of Len Green</h1><div class="l" id="covc">CLICK TO START</div></div></div>
 <div id="flash"></div><div id="white"></div><div id="black"></div>
 <div id="hud"><span id="hT">4:00</span><b id="hN"></b>
-→ / space / click = next · ← = back to the start of this part
+→ / space / click = next · ← = back one step
 X rough landing · B blackout · T timer · R reset timer · F fullscreen · H hide</div>
 <script>
 (()=>{
@@ -390,7 +390,33 @@ function fire(i){if(i==null||shot.includes(i))return;const el=T[i],r=el.querySel
   el.style.setProperty('--rot',(Math.random()<.5?-1:1)*(300+Math.random()*300)+'deg');el.style.transitionDelay='';el.classList.add('dead');
   shot.push(i);$('#left').textContent=CEOS.length-shot.length;lock();upd();
   if(shot.length===CEOS.length)setTimeout(clear,500)},110)}
-function undo(){if(['flight','approach','landed','law','smash','rule2','dark','s2','s3','s3v','s3w','s4','s4j','s4d','s4v','s5','s5p','s6x','s6t','s6','s6b','s7','s7b','s7m','s7v','s7e','home','ty'].includes(phase))return gate();if(phase==='gate'){showV(bg);$('#bugT').textContent='LEN GREEN TV · LAUNCH PAD'}auto.forEach(clearTimeout);auto=[];shot.forEach(i=>T[i].classList.remove('dead'));shot=[];$('#left').textContent=CEOS.length;$('#meme').classList.remove('on');warn();setP('standby');lock()}
+function showG(){const e=$('#guest');if(!gi)return e.classList.remove('on');const g=GUESTS[gi-1];e.querySelector('.ph').innerHTML=g.f.map(f=>`<img src="assets/img/guests/${f}.jpg" alt="">`).join('');e.querySelector('.nm').innerHTML=g.n;e.classList.add('on')}
+/* ← goes back one step, quietly: it restores the previous screen without replaying its sound or video */
+function back(){const B=document.body.classList,p=phase,stop=()=>{auto.forEach(clearTimeout);auto=[];if('speechSynthesis'in window)speechSynthesis.cancel()};
+ if(p==='flight'||p==='approach')return gate();
+ if(p==='s3w'&&!vV.paused&&!vV.ended)return;
+ stop();
+ if(p==='landed'){engine(false);cc('');vH.currentTime=0;showV(vH);tApp=24;ccI=CC.length-1;$('#bugT').textContent='LEN GREEN TV · DESCENT CAM';return setP('approach')}
+ if(p==='law'){meme('');return setP('landed')}
+ if(p==='smash'){setRule(1);$('#tvs').textContent='NOT BROKEN';vC.play().catch(()=>{});return setP('law')}
+ if(p==='rule2'){setRule(1);return setP('smash')}
+ if(p==='dark'){$('#black').classList.remove('on');return setP('rule2')}
+ if(p==='s2'){$('#black').classList.add('on');return setP('dark')}
+ if(p==='s3'||p==='s3v'){vV.pause();slot(false);showV(null);$('#bugT').textContent='LEN GREEN TV · IN-FLIGHT SERVICE';return setP('s2')}
+ if(p==='s3w'){showV(vV);vV.pause();return setP('s3v')}
+ if(p==='s4'||(p==='s4j'&&!more)){meme('');showV(null);return setP('s3w')}
+ if(p==='s4j'){more=0;meme('');return upd()}
+ if(p==='s4d'||p==='s4v'||p==='s5'||(p==='s5p'&&!B.contains('len'))){vL.pause();slot(false);showV(null);meme('');more=MORE.length;return setP('s4j')}
+ if(p==='s5p'){B.remove('len');return upd()}
+ if(p==='s6x'||p==='s6t'||p==='s6'){showV(null);B.add('len');return setP('s5p')}
+ if(p==='s6b')return setP('s6');
+ if(p==='s7'){showV(vT);return setP('s6b')}
+ if(p==='s7b'){B.remove('xed');return setP('s7')}
+ if(p==='s7m'){B.add('xed');return setP('s7b')}
+ if(p==='s7v'||(p==='s7e'&&!gi)){vB.pause();slot(false);showV(vE);return setP('s7m')}
+ if(p==='s7e'){gi--;showG();return upd()}
+ if(p==='home'||p==='ty'){cc('');gi=GUESTS.length;showV(vE);setP('s7e');return showG()}}
+function undo(){if(!['cover','standby','field','clear','gate'].includes(phase))return back();if(phase==='gate'){showV(bg);$('#bugT').textContent='LEN GREEN TV · LAUNCH PAD'}auto.forEach(clearTimeout);auto=[];shot.forEach(i=>T[i].classList.remove('dead'));shot=[];$('#left').textContent=CEOS.length;$('#meme').classList.remove('on');warn();setP('standby');lock()}
 function warn(){$('#warnT').textContent='WARNING';$('#warnM').textContent='Asteroid field ahead · objects appear to have LinkedIn profiles'}
 function clear(){if(phase!=='field')return;auto.push(setTimeout(()=>{if(phase==='clear')gate()},1800));setP('clear');S.win();const m=$('#meme');m.innerHTML='PATH CLEARED';m.classList.remove('on');void m.offsetWidth;m.classList.add('on');$('#warnT').textContent='NOW BOARDING';$('#warnM').textContent='Flight LG 5000 to the Universe of Len Green · everyone, board the plane'}
 /* ===== boarding → 3-second flight → scene 1 ===== */

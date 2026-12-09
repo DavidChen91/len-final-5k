@@ -13,7 +13,7 @@ The projected screen for the skit. One page, `index.html`, driven from the keybo
 |---|---|
 | click | start (once, before the show) |
 | → or space | next cue |
-| ← | back to the boarding screen (restart from the launch) |
+| ← | back one step (restores the previous screen without replaying its sound) |
 | H | operator panel: says when to press next, with a 4:00 countdown |
 | F | fullscreen |
 | B | black screen on/off |
