@@ -60,10 +60,19 @@ body[data-p="law"] #find,body[data-p="smash"] #find,body[data-p="rule2"] #find{o
 #crack{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;filter:drop-shadow(0 0 3px #000)}
 body[data-p="smash"] #crack,body[data-p="rule2"] #crack{opacity:1}
 body[data-p="smash"] #vC,body[data-p="rule2"] #vC{filter:grayscale(.8) contrast(1.3) brightness(.7)}
-body[data-p="landed"] #bug,body[data-p="law"] #bug,body[data-p="smash"] #bug,body[data-p="rule2"] #bug,body[data-p="s2"] #bug,body[data-p="s3"] #bug,body[data-p="s3w"] #bug{opacity:1}
+body[data-p="landed"] #bug,body[data-p="law"] #bug,body[data-p="smash"] #bug,body[data-p="rule2"] #bug,body[data-p="s2"] #bug,body[data-p="s3"] #bug{opacity:1}
 #s2,#s3{position:absolute;inset:0;display:grid;place-content:end center;text-align:center;background:linear-gradient(#0000 45%,#000c);padding-bottom:9vmin;opacity:0;transition:opacity .5s;pointer-events:none;padding-left:5vw;padding-right:5vw}
 body[data-p="s2"] #s2,body[data-p="s3w"] #s3{opacity:1}
-div#s3 .b{font-size:min(26vmin,14vw)}
+#west{position:absolute;inset:0;opacity:0;transition:opacity .25s;overflow:hidden;background:linear-gradient(#2b1055 0%,#7a1f5c 28%,#e2582a 55%,#ffb347 72%,#ffd98a 82%)}
+body[data-p="s3w"] #west{opacity:1}
+#west .sun{position:absolute;left:50%;top:38vh;width:46vmin;height:46vmin;margin-left:-23vmin;border-radius:50%;background:radial-gradient(#fff6c8,#ffd23f 55%,#ff8a1f);box-shadow:0 0 12vmin #ffb347}
+#west .pl{position:absolute;right:8vw;top:9vh;width:22vmin}
+#west .land{position:absolute;left:0;bottom:0;width:100%;height:52vh}
+#west .tw{position:absolute;bottom:5vh;width:12vmin;animation:tw 7s linear infinite}
+@keyframes tw{from{left:-14vmin;transform:rotate(0)}to{left:104vw;transform:rotate(1080deg)}}
+div#s3{background:none;place-content:center;padding-bottom:16vh}
+div#s3 .a{font-family:Rockwell,"Rockwell Nova","Roboto Slab",Georgia,serif}
+div#s3 .b{font-family:Rockwell,"Rockwell Nova","Roboto Slab",Georgia,serif;font-weight:900;letter-spacing:.04em;font-size:min(26vmin,14vw)}
 #slot{position:absolute;inset:0;display:none;place-content:center;text-align:center;background:#000;color:#666;font:600 3vmin/1.5 ui-monospace,monospace}body[data-p="s3v"] #slot.on{display:grid}
 #cabin{position:absolute;inset:0;opacity:0;transition:opacity .4s;overflow:hidden;background:linear-gradient(#34405f,#1a2238 55%,#0c1020)}
 body[data-p="s2"] #cabin{opacity:1}
@@ -197,6 +206,17 @@ body.hud #hud{display:block}#hud b{color:#fb4}
    <g stroke-width="5"><path d="M820 430 L600 250 L470 60 L400 0"/><path d="M820 430 L1050 300 L1260 240 L1600 120"/><path d="M820 430 L900 640 L860 780 L900 900"/><path d="M820 430 L560 520 L300 640 L0 700"/><path d="M820 430 L1150 560 L1380 760 L1600 820"/><path d="M820 430 L780 200 L830 0"/></g>
    <g stroke-width="2.5" opacity=".85"><path d="M600 250 L420 300 L260 250 L0 300"/><path d="M1050 300 L1100 140 L1220 0"/><path d="M900 640 L1100 720 L1200 900"/><path d="M560 520 L520 700 L380 900"/><path d="M1150 560 L1330 480 L1600 500"/><path d="M780 200 L640 120 L620 0"/><path d="M700 330 L900 300 L980 400 L940 520 L760 540 L690 440 Z"/><path d="M610 260 L800 190 L1040 290 L1120 540 L910 650 L580 520 Z"/></g></g>
    <circle cx="820" cy="430" r="26" fill="#000"/></svg>
+  <div id="west">
+    <div class="sun"></div>
+    <svg class="pl" viewBox="0 0 200 120"><ellipse cx="100" cy="60" rx="92" ry="20" fill="none" stroke="#ffe9b0" stroke-width="5" opacity=".8"/><circle cx="100" cy="60" r="42" fill="#f6c77a"/><path d="M8 60a92 20 0 0 0 184 0" fill="none" stroke="#ffe9b0" stroke-width="5"/></svg>
+    <svg class="land" viewBox="0 0 1600 500" preserveAspectRatio="none">
+      <path d="M0 330h120l20-150h170l25 150h260l15-90h110l20 90h250l30-190h210l30 190h340v170H0z" fill="#8a3a1c"/>
+      <path d="M0 380h420l40-70h240l40 70h860v120H0z" fill="#5c2412"/>
+      <path d="M0 420h1600v80H0z" fill="#2a0f08"/>
+      <g fill="#14070a"><path id="cac" d="M0 0h26v-150a13 13 0 0 0-26 0v60h-18v-34a10 10 0 0 0-20 0v44a10 10 0 0 0 10 10h28zM26-40h18v-44a10 10 0 0 1 20 0v54a10 10 0 0 1-10 10h-28z" transform="translate(190 440)"/><use href="#cac" transform="translate(1130 10) scale(1.25) translate(-190 -100)"/><use href="#cac" transform="translate(620 150) scale(.6)"/></g>
+    </svg>
+    <svg class="tw" viewBox="0 0 100 100"><g fill="none" stroke="#3a1a0c" stroke-width="5"><circle cx="50" cy="50" r="42"/><path d="M12 40q40 30 76-6M20 74q30-50 62-8M36 10q30 40 4 80M70 12q-40 30-6 76M10 56q44-30 80 6"/></g></svg>
+  </div>
   <div id="s3"><div><div class="a">WELCOME TO THE UNIVERSE OF LEN GREEN,</div><div class="b"><em>NITROGEN.</em></div></div></div>
   <div id="s2"><div><div class="a">IN THE UNIVERSE OF LEN GREEN…</div><div class="b">THE FLIGHT COMES WITH<br><em>FREE FOOD AND DRINKS</em></div></div></div>
   <div id="cc"></div><div id="sub"></div><div id="notes"></div>
@@ -290,7 +310,7 @@ function scene2(){setP('s2');$('#black').classList.remove('on');$('#bugT').textC
 vV.addEventListener('error',()=>$('#slot').classList.add('on'));
 function scene3(){setP('s3');$('#bugT').textContent='LEN GREEN TV';vP.currentTime=0;vP.playbackRate=3;showV(vP);auto.push(setTimeout(()=>{if(phase==='s3')clip()},2700))}
 function clip(){setP('s3v');vV.currentTime=0;showV(vV)}
-function welcome(){setP('s3w');vV.pause();vP.playbackRate=.5;vP.currentTime=5.5;showV(vP);auto.push(setTimeout(()=>vP.pause(),4500))}
+function welcome(){setP('s3w');vV.pause();showV(null)}
 function law(){setRule(1);auto.forEach(clearTimeout);auto=[];$('#bugT').textContent='LEN GREEN TV · SURFACE CAM';if(!vC.classList.contains('on')){vC.currentTime=0;showV(vC)}setP('law');meme('');$('#tvs').textContent='NOT BROKEN';const t=A().currentTime;[880,1175,1568].forEach((f,i)=>osc('sine',f,f,.4,.22,t+i*.1))}
 function smash(){setP('smash');const t=A().currentTime;noi(1,.95,t,{t:'highpass',f:1800});osc('sine',120,35,.5,.9,t);for(let i=0;i<12;i++)osc('sine',2500+Math.random()*4500,1800+Math.random()*3000,.22+Math.random()*.5,.16,t+Math.random()*.5);white();big();vC.pause();$('#tvs').textContent='BROKEN ✓'}
 function dark(){setP('dark');const t=A().currentTime;osc('sawtooth',220,30,1.2,.3,t);$('#black').classList.add('on');labels(false)}
