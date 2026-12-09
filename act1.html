@@ -63,6 +63,20 @@ body[data-p="smash"] #vC,body[data-p="rule2"] #vC{filter:grayscale(.8) contrast(
 body[data-p="landed"] #bug,body[data-p="law"] #bug,body[data-p="smash"] #bug,body[data-p="rule2"] #bug,body[data-p="s2"] #bug{opacity:1}
 #s2{position:absolute;inset:0;display:grid;place-content:end center;text-align:center;background:linear-gradient(#0000 45%,#000c);padding-bottom:9vmin;opacity:0;transition:opacity .5s;pointer-events:none;padding-left:5vw;padding-right:5vw}
 body[data-p="s2"] #s2{opacity:1}
+#cabin{position:absolute;inset:0;opacity:0;transition:opacity .4s;overflow:hidden;background:linear-gradient(#34405f,#1a2238 55%,#0c1020)}
+body[data-p="s2"] #cabin{opacity:1}
+#cabin .strip{position:absolute;left:0;right:0;top:0;height:5vh;background:linear-gradient(#cfe6ff,#6f86b8);box-shadow:0 0 8vh #9cc4ff88}
+.win{position:absolute;top:13vh;width:20vw;height:32vh;border-radius:7vmin;border:1.6vmin solid #9aa6c4;box-shadow:0 0 0 .7vmin #47516e,0 1vmin 3vmin #0008;background:#02030a;overflow:hidden}
+.win i{position:absolute;inset:0;width:200%;background-image:radial-gradient(#fff 0 1.5px,#0000 2px),radial-gradient(#fff 0 1px,#0000 1.5px),radial-gradient(#9cf 0 2px,#0000 2.5px);background-size:10vw 13vh,5vw 9vh,20vw 21vh;background-position:0 0,2vw 5vh,5vw 11vh;animation:stars 14s linear infinite}
+.win b{position:absolute;left:-30%;right:-30%;top:62%;height:160%;border-radius:50%;background:radial-gradient(circle at 40% 10%,#7fd0ff,#1f6fd6 35%,#0b2f7a);box-shadow:0 0 4vmin #6cf}
+@keyframes stars{to{transform:translateX(-50%)}}
+.astr{position:absolute;width:44vmin}.astr svg{display:block;width:100%;animation:bob 3.2s ease-in-out infinite alternate}
+.a1{top:14vh;animation:crossR 11s linear infinite}.a2{top:30vh;width:30vmin;animation:crossL 14s linear -6s infinite}.a2 svg{animation-name:bob2}
+@keyframes crossR{from{left:-46vmin}to{left:104vw}}@keyframes crossL{from{left:104vw}to{left:-32vmin}}
+@keyframes bob{from{transform:translateY(-2.5vmin) rotate(-9deg)}to{transform:translateY(2.5vmin) rotate(7deg)}}
+@keyframes bob2{from{transform:scale(-1,-1) translateY(-2vmin) rotate(-12deg)}to{transform:scale(-1,-1) translateY(2vmin) rotate(10deg)}}
+.it{position:absolute;animation:drift var(--t) ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-2vmin,-3vmin) rotate(var(--r))}to{transform:translate(3vmin,4vmin) rotate(calc(var(--r) * -1.6))}}
 #s2 .a{font-weight:700;font-size:clamp(16px,4.6vmin,68px);letter-spacing:.04em;text-shadow:0 2px 10px #000}
 #s2 .b{white-space:nowrap;font-family:var(--meme);font-size:min(13vmin,6.4vw);line-height:1;margin-top:2.5vmin;text-transform:uppercase;-webkit-text-stroke:.45vmin #000;paint-order:stroke fill;text-shadow:0 .6vmin 0 #000}
 #s2 .b em{font-style:normal;color:#ffd60a}
@@ -130,7 +144,39 @@ body.hud #hud{display:block}#hud b{color:#fb4}
   <video id="vH" src="assets/video/hold.mp4" muted loop playsinline preload="auto"></video>
   <video id="vK" src="assets/video/cheer.mp4" playsinline preload="auto"></video>
   <video id="vC" src="assets/video/surface.mp4" muted loop playsinline preload="auto"></video>
-  <video id="vS" src="assets/video/cabin.mp4" muted loop playsinline preload="auto"></video>
+  <div id="cabin">
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <g id="croi"><path d="M6 44C4 20 26 4 50 4s46 16 44 40c-8-12-24-18-44-18S14 32 6 44z" fill="#e2a23c" stroke="#7a4a12" stroke-width="4" stroke-linejoin="round"/><path d="M30 9l-6 22M50 5v21M70 9l6 22" stroke="#7a4a12" stroke-width="4" stroke-linecap="round"/></g>
+      <g id="can"><rect x="4" y="4" width="46" height="88" rx="9" fill="#f4f6f8" stroke="#222" stroke-width="4"/><rect x="4" y="30" width="46" height="34" fill="#ff6b3d" stroke="#222" stroke-width="4"/><text x="27" y="52" font-size="9.5" font-weight="900" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif">SPINDRIFT</text></g>
+      <g id="bag"><path d="M8 26h64l6 70H2z" fill="#c9a26b" stroke="#4a3210" stroke-width="4" stroke-linejoin="round"/><path d="M8 26l8-16h48l8 16" fill="#b08a55" stroke="#4a3210" stroke-width="4" stroke-linejoin="round"/><text x="40" y="70" font-size="19" font-weight="900" text-anchor="middle" fill="#4a3210" font-family="Arial,sans-serif">BAKEY</text></g>
+      <g id="glass"><path d="M6 6h68L40 52z" fill="#ffb347" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M40 52v36M20 90h40" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M52 24L70-6" stroke="#ff4d6d" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="14" r="7" fill="#7bd66f" stroke="#fff" stroke-width="3"/></g>
+      <g id="astro">
+        <rect x="52" y="78" width="96" height="104" rx="18" fill="#9aa3b5" stroke="#1b2233" stroke-width="5"/>
+        <rect x="74" y="168" width="26" height="70" rx="12" fill="#fff" stroke="#1b2233" stroke-width="5" transform="rotate(14 87 170)"/>
+        <rect x="104" y="168" width="26" height="70" rx="12" fill="#fff" stroke="#1b2233" stroke-width="5" transform="rotate(-16 117 170)"/>
+        <rect x="62" y="84" width="80" height="100" rx="22" fill="#fff" stroke="#1b2233" stroke-width="5"/>
+        <rect x="84" y="118" width="36" height="24" rx="5" fill="#dfe5ee" stroke="#1b2233" stroke-width="4"/><circle cx="93" cy="130" r="4" fill="#ff4d4d"/><circle cx="106" cy="130" r="4" fill="#3ddc84"/>
+        <rect x="30" y="96" width="24" height="64" rx="12" fill="#fff" stroke="#1b2233" stroke-width="5" transform="rotate(28 54 100)"/>
+        <rect x="140" y="98" width="72" height="24" rx="12" fill="#fff" stroke="#1b2233" stroke-width="5" transform="rotate(-8 140 110)"/>
+        <circle cx="102" cy="52" r="46" fill="#fff" stroke="#1b2233" stroke-width="5"/>
+        <ellipse cx="106" cy="54" rx="32" ry="27" fill="#16203a" stroke="#1b2233" stroke-width="4"/>
+        <path d="M88 42q10-12 26-8" stroke="#8fd3ff" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <rect x="186" y="96" width="112" height="9" rx="4" fill="#d9dee8" stroke="#1b2233" stroke-width="4"/>
+        <use href="#croi" transform="translate(190 62) scale(.5)"/><use href="#can" transform="translate(248 28) scale(.72)"/><use href="#glass" transform="translate(272 46) scale(.5)" opacity="0"/>
+      </g>
+    </defs></svg>
+    <div class="strip"></div>
+    <div class="win" style="left:7vw"><i></i></div><div class="win" style="left:40vw"><i></i><b></b></div><div class="win" style="left:73vw"><i></i></div>
+    <div class="astr a1"><svg viewBox="0 0 310 250"><use href="#astro"/></svg></div>
+    <div class="astr a2"><svg viewBox="0 0 310 250"><use href="#astro"/></svg></div>
+    <svg class="it" style="left:16vw;top:52vh;width:11vmin;--r:-18deg;--t:7s" viewBox="0 0 100 50"><use href="#croi"/></svg>
+    <svg class="it" style="left:62vw;top:10vh;width:9vmin;--r:25deg;--t:9s" viewBox="0 0 100 50"><use href="#croi"/></svg>
+    <svg class="it" style="left:30vw;top:6vh;width:6vmin;--r:30deg;--t:8s" viewBox="0 0 54 96"><use href="#can"/></svg>
+    <svg class="it" style="left:86vw;top:46vh;width:6.5vmin;--r:-40deg;--t:6.5s" viewBox="0 0 54 96"><use href="#can"/></svg>
+    <svg class="it" style="left:52vw;top:50vh;width:10vmin;--r:14deg;--t:10s" viewBox="0 0 80 100"><use href="#bag"/></svg>
+    <svg class="it" style="left:4vw;top:22vh;width:8vmin;--r:-22deg;--t:8.5s" viewBox="0 -10 80 104"><use href="#glass"/></svg>
+    <svg class="it" style="left:74vw;top:24vh;width:7.5vmin;--r:35deg;--t:7.5s" viewBox="0 -10 80 104"><use href="#glass"/></svg>
+  </div>
   <div class="vig"></div>
   <div id="bug" class="ov"><span class="live">LIVE</span><span class="dot"></span><span id="bugT">LEN GREEN TV · LAUNCH PAD</span></div>
   <div id="tel" class="ov"><div class="k">CEOs LEFT</div><div class="v"><span id="left">10</span><small> / 10</small></div></div>
@@ -207,8 +253,8 @@ function undo(){if(['flight','approach','landed','law','smash','rule2','dark','s
 function warn(){$('#warnT').textContent='WARNING';$('#warnM').textContent='Asteroid field ahead · objects appear to have LinkedIn profiles'}
 function clear(){if(phase!=='field')return;auto.push(setTimeout(()=>{if(phase==='clear')gate()},1800));setP('clear');S.win();const m=$('#meme');m.innerHTML='PATH CLEARED';m.classList.remove('on');void m.offsetWidth;m.classList.add('on');$('#warnT').textContent='NOW BOARDING';$('#warnM').textContent='Flight LG 5000 to the Universe of Len Green · everyone, board the plane'}
 /* ===== boarding → 3-second flight → scene 1 ===== */
-const LIMIT=240;const vG=$('#vG'),vA=$('#vA'),vH=$('#vH'),vC=$('#vC'),vK=$('#vK'),vS=$('#vS'),bg=$('#bg');
-function showV(v){[bg,vG,vA,vH,vC,vK,vS].forEach(x=>{x.classList.toggle('on',x===v);if(x!==v)x.pause()});if(v)v.play().catch(()=>{})}
+const LIMIT=240;const vG=$('#vG'),vA=$('#vA'),vH=$('#vH'),vC=$('#vC'),vK=$('#vK'),bg=$('#bg');
+function showV(v){[bg,vG,vA,vH,vC,vK].forEach(x=>{x.classList.toggle('on',x===v);if(x!==v)x.pause()});if(v)v.play().catch(()=>{})}
 function cc(t){$('#cc').innerHTML=t?`<span>${t}</span>`:''}
 function meme(t,sub){const m=$('#meme');m.classList.remove('on');$('#sub').classList.remove('on');if(!t)return;m.innerHTML=t;void m.offsetWidth;m.classList.add('on');$('#sub').innerHTML=sub||'';$('#sub').classList.toggle('on',!!sub)}
 function note(color,ini,app,body){const n=document.createElement('div');n.className='n';n.innerHTML=`<div class="ic" style="background:${color}">${ini}</div><div><div class="tt"><span>${app}</span><small>now</small></div><div class="b">${body}</div></div>`;$('#notes').appendChild(n);requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add('on')));const t=A().currentTime;[1175,1480,1760].forEach((f,i)=>osc('sine',f,f,.5,.22,t+i*.11))}
@@ -234,7 +280,7 @@ function land(rough){setP('landed');engine(false);cc('');white();big();const t=A
  auto.push(setTimeout(()=>{if(phase!=='landed')return;meme('');$('#bugT').textContent='LEN GREEN TV · SURFACE CAM';vC.currentTime=0;showV(vC)},1800))}
 function setRule(n){$('#ft2').textContent='RULE #'+n+" · LEN'S BOOK";$('#ft3').innerHTML=n===1?"IF IT ISN'T BROKEN,<br>BREAK IT.":'&nbsp;<br>&nbsp;'}
 function rule2(){setP('rule2');setRule(2);const t=A().currentTime;[880,1175,1568].forEach((f,i)=>osc('sine',f,f,.4,.22,t+i*.1))}
-function scene2(){setP('s2');$('#black').classList.remove('on');$('#bugT').textContent='LEN GREEN TV · IN-FLIGHT SERVICE';vS.currentTime=0;showV(vS);const t=A().currentTime;osc('sine',659,659,1.1,.4,t);osc('sine',523,523,1.5,.4,t+.5)}
+function scene2(){setP('s2');$('#black').classList.remove('on');$('#bugT').textContent='LEN GREEN TV · IN-FLIGHT SERVICE';showV(null);const t=A().currentTime;osc('sine',659,659,1.1,.4,t);osc('sine',523,523,1.5,.4,t+.5)}
 function law(){setRule(1);auto.forEach(clearTimeout);auto=[];$('#bugT').textContent='LEN GREEN TV · SURFACE CAM';if(!vC.classList.contains('on')){vC.currentTime=0;showV(vC)}setP('law');meme('');$('#tvs').textContent='NOT BROKEN';const t=A().currentTime;[880,1175,1568].forEach((f,i)=>osc('sine',f,f,.4,.22,t+i*.1))}
 function smash(){setP('smash');const t=A().currentTime;noi(1,.95,t,{t:'highpass',f:1800});osc('sine',120,35,.5,.9,t);for(let i=0;i<12;i++)osc('sine',2500+Math.random()*4500,1800+Math.random()*3000,.22+Math.random()*.5,.16,t+Math.random()*.5);white();big();vC.pause();$('#tvs').textContent='BROKEN ✓'}
 function dark(){setP('dark');const t=A().currentTime;osc('sawtooth',220,30,1.2,.3,t);$('#black').classList.add('on');labels(false)}
@@ -244,7 +290,7 @@ function dark(){setP('dark');const t=A().currentTime;osc('sawtooth',220,30,1.2,.
  requestAnimationFrame(tick)})(performance.now());
 function next(){
  if(phase==='clear')return gate();if(phase==='gate')return flight();if(phase==='approach')return land(false);if(phase==='landed')return law();if(phase==='law')return smash();if(phase==='smash')return rule2();if(phase==='rule2')return dark();if(phase==='dark')return scene2();
- if(phase==='cover'){A();prime();bg.play().catch(()=>{});[vG,vA,vH,vC,vK,vS].forEach(v=>{const m=v.muted;v.muted=true;v.play().then(()=>{v.pause();v.currentTime=0;v.muted=m}).catch(()=>{v.muted=m})});if(document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});$('#covc').textContent='READY';setP('standby')}
+ if(phase==='cover'){A();prime();bg.play().catch(()=>{});[vG,vA,vH,vC,vK].forEach(v=>{const m=v.muted;v.muted=true;v.play().then(()=>{v.pause();v.currentTime=0;v.muted=m}).catch(()=>{v.muted=m})});if(document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});$('#covc').textContent='READY';setP('standby')}
  else if(phase==='standby'){if(!tRun&&tLeft===LIMIT){tRun=true;tPrev=performance.now()}setP('field');auto.push(setTimeout(lock,650));order.forEach((t,n)=>auto.push(setTimeout(()=>fire(t),START+n*GAP)))}}
 function upd(){const n=CEOS.length-shot.length;$('#hN').textContent={cover:'Click the screen once to start',standby:'PRESS → ONCE when Nandika raises the gun. TIMER STARTS. They fall by themselves in 5 seconds.',field:`Running by itself…  (${n} left)`,clear:'Astronaut 1: “Path cleared. Everyone, board the plane.”',gate:'Camera pushes in on the rocket.  PRESS → right after Astronaut 1: “…board the plane.”  (helicopter ready)',flight:'LIFTOFF (4 s), then Mission Control starts by itself. HELICOPTER TAKES OFF NOW',approach:'PRESS → the instant the helicopter touches the floor   (X if it crashes)',landed:'ON THE PLANET.  PRESS → as Astronaut 2 says “First rule of this universe…”',law:'PRESS → the instant the TV is hit',smash:'PRESS → as Astronaut 3 says “Second…”',rule2:'PRESS → THE INSTANT THE ROOM LIGHTS GO OFF',dark:'BLACK · flashlight bit.  PRESS → when the room lights come back ON (scene 2)',s2:'SCENE 2 · Astronaut 4 speaks. Stay here until “…drinking at Rogers tonight.”'}[phase]+'\n'}
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
