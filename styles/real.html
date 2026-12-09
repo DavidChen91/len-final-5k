@@ -58,9 +58,9 @@ body.hud #hud{display:block}#hud b{color:#fff}#hT{float:right;font-size:28px;fon
 </head>
 <body data-phase="cover">
 <div id="wrap">
-  <video id="vA" src="assets/video/descent.mp4" muted playsinline preload="auto"></video>
-  <video id="vH" src="assets/video/hold.mp4" muted loop playsinline preload="auto"></video>
-  <video id="vC" src="assets/video/cheer.mp4" loop playsinline preload="auto"></video>
+  <video id="vA" src="../assets/video/descent.mp4" muted playsinline preload="auto"></video>
+  <video id="vH" src="../assets/video/hold.mp4" muted loop playsinline preload="auto"></video>
+  <video id="vC" src="../assets/video/cheer.mp4" loop playsinline preload="auto"></video>
   <div class="vig"></div>
   <div id="bug" class="ov apr"><span class="live">LIVE</span><span class="dot"></span><span>LEN GREEN TV · DESCENT CAM</span></div>
   <div id="tel" class="ov apr"><div class="k">ALTITUDE ABOVE LEN</div><div class="v"><span id="alt">12,000</span><span class="u"> FT</span></div></div>
@@ -97,7 +97,7 @@ const S={
 };
 function engine(on){if(eng){const e=eng;e.g.gain.cancelScheduledValues(ac.currentTime);e.g.gain.setTargetAtTime(.0001,ac.currentTime,.3);setTimeout(()=>e.n.forEach(x=>{try{x.stop()}catch(_){}}),2000);eng=null}if(!on)return;A();const g=ac.createGain();g.gain.value=.0001;g.connect(mg);const s=ac.createBufferSource();s.buffer=nb;s.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=300;s.connect(lp);lp.connect(g);s.start();g.gain.setTargetAtTime(.28,ac.currentTime,1.5);eng={g,n:[s]}}
 const MC='Ladies and gentlemen, please remain seated. We are now landing in the Universe of Len Green.';
-const mcFile=new Audio();let mcOK=false;mcFile.addEventListener('canplaythrough',()=>mcOK=true,{once:true});mcFile.src='assets/voice/landing.mp3';
+const mcFile=new Audio();let mcOK=false;mcFile.addEventListener('canplaythrough',()=>mcOK=true,{once:true});mcFile.src='../assets/voice/landing.mp3';
 function speak(){A();S.chime();setTimeout(()=>{if(mcOK){mcFile.currentTime=0;mcFile.play().catch(()=>{});return}if(!('speechSynthesis'in window))return;const u=new SpeechSynthesisUtterance(MC);u.rate=.86;u.pitch=.7;const vs=speechSynthesis.getVoices();const v=vs.find(v=>/en[-_]US/i.test(v.lang)&&/Google US|Samantha|Alex|Aaron|Microsoft (David|Mark|Guy)/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)},1500)}
 if('speechSynthesis'in window)speechSynthesis.getVoices();
 /* overlays */

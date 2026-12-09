@@ -15,23 +15,27 @@ A web page shown full screen behind the performers. One operator advances it wit
 - Faces (Len, the team, CEOs) are left blank until photos are supplied in `assets/img/`.
 - No full-screen flashes faster than 3 per second.
 
+## Decided
+- Style A (real NASA footage, live-TV graphics, phone notifications, meme captions). No drawn illustrations: they read as AI.
+- Time limit is 4:00 (`LIMIT` at the top of the script in `index.html`). The timer starts on the approach cue and stops on "Thank you, Len".
+- Market surveys beat: the "In-Flight Survey" notification in scene 2.
+
 ## Open questions (ask David, do not guess)
-- Visual style: five candidates for scene 1 are in the repo for a team vote (see below). Do not build the other scenes until one is picked.
-- Time limit: the assignment sheet says a 4-minute skit; a teammate's plan assumes about 6 minutes. Confirm before timing cues.
-- The assignment requires four categories (case studies, entrepreneurs, selective readings, market surveys). Market surveys has no clear beat in the script yet.
 - Cast list: roles are not assigned.
+- Number of balloons on the pre-show board (`ASTEROIDS` in `index.html`, currently 6).
 
 ## What is in the repo now
-- `index.html`: style picker. Each card opens one version of scene 1 in an iframe.
-- `real.html` (A, real NASA footage + meme captions), `retro.html` (B, 1960s airline poster), `pixel.html` (C, arcade game), `hud.html` (D, cockpit display), `toon.html` (E, cartoon). Each is a self-contained page: inline CSS and JS, synthesized sound effects via Web Audio, the same cue order.
-- `assets/video/`: `descent.mp4`, `hold.mp4`, `cheer.mp4`, cut from NASA's public-domain "Perseverance Rover's Descent and Touchdown on Mars" video. Used by `real.html`.
-- `thumbs/`: picker thumbnails.
+- `index.html`: **the whole show**, one self-contained page (inline CSS and JS, Web Audio sound effects). The `CUES` array is the cue sheet: each cue describes the complete screen (background, board, notifications, captions), so going back or jumping always lands cleanly. `docs/cues.md` is the same sheet as a table for humans; regenerate it when cues change.
+- `assets/video/`: NASA public-domain clips. `descent`, `hold`, `cheer` (Perseverance landing video), `asteroid` (DART recap), `cruise` (Orion first imagery of Earth), `titan-approach`, `titan-surface` (Goddard "A Titan Discovery"), `earth` (Goddard "Earth from Orbit 2019").
+- `styles/`: the five scene-1 style demos from the team vote, kept for reference. Not used in the show.
 - `docs/script.md`: the full script. Source of truth for content and order.
 
-## Scene 1 cue order (same in every style)
-click to start → standby → approach (Mission Control voice, altitude runs down, holds at 300 ft until cued) → touchdown (or X for rough landing) → Rule #1 → TV smash → blackout → lights back.
+## How the page is built
+- Screen pieces: split-flap board (`board`), phone notifications (`notes`, defined once in `N`), meme caption (`meme`/`sub`), lower third (`l3`), top-right readout (`tel`), breaking-news bar (`news`), boarding pass (`pass`), colour bars (`bars`), full black (`black`).
+- Team media plays from the `SLOT` table. If a file is missing the screen shows a labelled placeholder with the filename.
+- Mission Control lines use `assets/voice/*.mp3` if present, otherwise the browser voice.
 
-Keys: `→` / space / click next, `←` back, `X` rough landing, `B` blackout, `H` operator panel with a 4:00 timer, `T` start or pause timer, `R` reset, `F` fullscreen.
+Keys: `→` / space / click next, `←` / right-click back, `[` `]` jump a scene, `L` laser (pre-show), `X` rough landing, `B` blackout, `V` replay voice, `H` operator panel with timer, `T` start or pause timer, `R` reset, `F` fullscreen.
 
 ## Assets the team still has to supply
 Exact filenames, so pages can load them by name:
@@ -44,6 +48,6 @@ Keep each file under 50 MB.
 
 ## Working together
 - Work on a branch, open a pull request into `main`, the other person merges. Do not push straight to `main` once both people are active.
-- Split by scene so two people never edit the same file. When the style is picked, each scene becomes its own file.
+- `index.html` is one file: say which scene you are changing before you start, keep each pull request to one scene, and merge quickly so the other person can pull.
 - Check a change by opening the page in a browser and stepping through every cue. A headless Playwright run with screenshots is fine; sound has to be checked by a person on the show laptop.
 - Reply to David in Chinese. Page text, code and commit messages are in English.

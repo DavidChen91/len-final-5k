@@ -94,7 +94,7 @@ addEventListener('resize',rs);rs();
 let phase='cover';           // cover, standby, approach, landed, law, smash, dark, restored
 let alt=12000,spd=140,dist=0,tApp=0,land=0,rough=false,dust=[],cracks=[],padZ=0;
 const stars=[...Array(260)].map(()=>({x:Math.random(),y:Math.random()*.55,r:Math.random()*1.3+.2,a:Math.random()*.7+.2}));
-const lenImg=new Image();let lenOK=false;lenImg.onload=()=>lenOK=true;lenImg.src='assets/img/len.jpg';
+const lenImg=new Image();let lenOK=false;lenImg.onload=()=>lenOK=true;lenImg.src='../assets/img/len.jpg';
 function setPhase(p){phase=p;document.body.dataset.phase=p;upd()}
 
 /* ---------- audio ---------- */
@@ -118,7 +118,7 @@ function engine(on){if(eng){const e=eng;e.g.gain.cancelScheduledValues(ac.curren
  const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=78;const og=ac.createGain();og.gain.value=.08;const ol=ac.createBiquadFilter();ol.type='lowpass';ol.frequency.value=300;o.connect(ol);ol.connect(og);og.connect(g);
  s.start();lfo.start();o.start();g.gain.setTargetAtTime(.32,ac.currentTime,1.2);eng={g,n:[s,lfo,o]}}
 const MC='Ladies and gentlemen, please remain seated. We are now landing in the Universe of Len Green.';
-const mcFile=new Audio();let mcOK=false;mcFile.addEventListener('canplaythrough',()=>mcOK=true,{once:true});mcFile.src='assets/voice/landing.mp3';
+const mcFile=new Audio();let mcOK=false;mcFile.addEventListener('canplaythrough',()=>mcOK=true,{once:true});mcFile.src='../assets/voice/landing.mp3';
 function speak(){A();S.chime();setTimeout(()=>{if(mcOK){mcFile.currentTime=0;mcFile.play().catch(()=>{});return}if(!('speechSynthesis'in window))return;const u=new SpeechSynthesisUtterance(MC);u.rate=.84;u.pitch=.6;const vs=speechSynthesis.getVoices();const v=vs.find(v=>/en[-_]US/i.test(v.lang)&&/Google US|Samantha|Alex|Aaron|Microsoft (David|Mark|Guy)/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)},1500)}
 if('speechSynthesis'in window)speechSynthesis.getVoices();
 

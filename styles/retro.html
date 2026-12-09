@@ -171,7 +171,7 @@ const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.set
 for(let i=0;i<24;i++){const a=i/24*Math.PI*2;mk('path',{d:`M800 620 L${800+Math.cos(a)*1800} ${620+Math.sin(a)*1800} L${800+Math.cos(a+.13)*1800} ${620+Math.sin(a+.13)*1800}Z`},$('#rays'))}
 for(let i=0;i<46;i++){const s=8+Math.random()*20;const u=mk('use',{href:'#star',x:Math.random()*1600-s/2,y:Math.random()*470-s/2,width:s,height:s,class:Math.random()<.5?'tw':''},$('#stars'));u.style.animationDelay=Math.random()*2+'s'}
 for(let i=0;i<=12;i++){const a=(-130+i*260/12)*Math.PI/180;mk('path',{d:`M${Math.sin(a)*88} ${-Math.cos(a)*88} L${Math.sin(a)*102} ${-Math.cos(a)*102}`,stroke:'#1e2b3a','stroke-width':i%3?3:6,'stroke-linecap':'round'},$('#ticks'));if(!(i%3)){const t=mk('text',{x:Math.sin(a)*70,y:-Math.cos(a)*70+6,'text-anchor':'middle','font-family':'Fredoka,sans-serif','font-weight':700,'font-size':16,fill:'#1e2b3a'},$('#ticks'));t.textContent=i}}
-{const im=new Image();im.onload=()=>mk('image',{href:'assets/img/len.jpg',x:1152,y:117,width:236,height:236,preserveAspectRatio:'xMidYMid slice'},$('#lenslot'));im.src='assets/img/len.jpg'}
+{const im=new Image();im.onload=()=>mk('image',{href:'../assets/img/len.jpg',x:1152,y:117,width:236,height:236,preserveAspectRatio:'xMidYMid slice'},$('#lenslot'));im.src='../assets/img/len.jpg'}
 
 let phase='cover',alt=12000,tApp=0,land=0,rough=false,tt=0,ribI=-1;
 function setPhase(p){phase=p;document.body.dataset.phase=p;upd()}
@@ -195,7 +195,7 @@ const S={
 };
 function engine(on){if(eng){const e=eng;e.g.gain.cancelScheduledValues(ac.currentTime);e.g.gain.setTargetAtTime(.0001,ac.currentTime,.5);setTimeout(()=>e.n.forEach(x=>{try{x.stop()}catch(_){}}),2500);eng=null}if(!on)return;A();const g=ac.createGain();g.gain.value=.0001;g.connect(mg);const s=ac.createBufferSource();s.buffer=nb;s.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=420;const am=ac.createGain();am.gain.value=.5;const lfo=ac.createOscillator();lfo.type='sawtooth';lfo.frequency.value=13;const lg=ac.createGain();lg.gain.value=.5;lfo.connect(lg);lg.connect(am.gain);s.connect(lp);lp.connect(am);am.connect(g);s.start();lfo.start();g.gain.setTargetAtTime(.26,ac.currentTime,1.2);eng={g,n:[s,lfo]}}
 const MC='Ladies and gentlemen, please remain seated. We are now landing in the Universe of Len Green.';
-const mcFile=new Audio();let mcOK=false;mcFile.addEventListener('canplaythrough',()=>mcOK=true,{once:true});mcFile.src='assets/voice/landing.mp3';
+const mcFile=new Audio();let mcOK=false;mcFile.addEventListener('canplaythrough',()=>mcOK=true,{once:true});mcFile.src='../assets/voice/landing.mp3';
 function speak(){A();S.chime();setTimeout(()=>{if(mcOK){mcFile.currentTime=0;mcFile.play().catch(()=>{});return}if(!('speechSynthesis'in window))return;const u=new SpeechSynthesisUtterance(MC);u.rate=.86;u.pitch=.7;const vs=speechSynthesis.getVoices();const v=vs.find(v=>/en[-_]US/i.test(v.lang)&&/Google US|Samantha|Alex|Aaron|Microsoft (David|Mark|Guy)/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)},1500)}
 if('speechSynthesis'in window)speechSynthesis.getVoices();
 /* ui */
