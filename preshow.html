@@ -26,7 +26,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:b
 body[data-p="clear"] #warn{background:#0b7a4b}body[data-p="clear"] #warn i{color:#0b7a4b;animation:none}
 /* targets */
 #field{position:absolute;left:0;right:0;top:13vmin;bottom:11vmin;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr;place-items:center;padding:0 5vw}
-.t{--d:min(19vmin,13vw);position:relative;width:var(--d);text-align:center;transform:translateY(-120vh);transition:transform .9s cubic-bezier(.2,1.2,.4,1)}
+.t{--d:min(19vmin,13vw);position:relative;width:var(--d);text-align:center;transform:translateY(-120vh);transition:transform .5s cubic-bezier(.2,1.2,.4,1)}
 body[data-p="field"] .t,body[data-p="clear"] .t{transform:none}
 .t .bob{animation:bob 2.6s ease-in-out infinite alternate}
 @keyframes bob{from{transform:translate(-1.2vmin,-.8vmin) rotate(-3deg)}to{transform:translate(1.2vmin,.8vmin) rotate(3deg)}}
@@ -64,7 +64,7 @@ body[data-p="field"] .t,body[data-p="clear"] .t{transform:none}
 body:not([data-p="cover"]):not([data-p="standby"]) #cover{opacity:0;pointer-events:none}
 #cover h1{font-family:var(--meme);font-weight:400;font-size:clamp(34px,11vmin,170px);line-height:.95;margin:0;text-transform:uppercase}
 #cover .l{margin-top:3vmin;font-size:clamp(11px,2.2vmin,30px);letter-spacing:.24em;opacity:.7}
-#flash{position:fixed;inset:0;background:#f33;z-index:19;opacity:0;pointer-events:none}#flash.on{animation:fl .25s ease-out}@keyframes fl{0%{opacity:.3}100%{opacity:0}}
+#flash{position:fixed;inset:0;background:#f33;z-index:19;opacity:0;pointer-events:none}#flash.on{animation:fl .25s ease-out}@keyframes fl{0%{opacity:.14}100%{opacity:0}}
 #hud{position:fixed;left:14px;bottom:14px;z-index:30;font:13px/1.5 var(--mono);background:#000e;border:1px solid #fff3;border-radius:12px;padding:10px 14px;width:min(560px,94vw);display:none;color:#bbb}
 body.hud #hud{display:block}#hud b{color:#fb4}
 </style>
@@ -83,9 +83,8 @@ body.hud #hud{display:block}#hud b{color:#fb4}
 <div id="cover"><div><h1>The Universe<br>of Len Green</h1><div class="l" id="covc">CLICK TO START</div></div></div>
 <div id="flash"></div>
 <div id="hud"><b id="hN"></b>
-SPACE / → = fire at the locked target (red crosshair)
-click a face = shoot that one instead · ← = undo last shot
-V replay voice · F fullscreen · H hide this</div>
+→ / space / click = start (one press, then it runs by itself)
+← = reset to the start · F fullscreen · H hide this</div>
 <script>
 (()=>{
 /* ===== EDIT HERE: the 12 CEOs. Put photos in assets/img/ceo-01.jpg … ceo-12.jpg (square, face centred).
@@ -94,7 +93,8 @@ const CEOS=Array.from({length:12},(_,i)=>({name:'TEAM '+(i+1)+' CEO',img:`assets
 const HIT=['POPPED','ACQUIRED','PIVOTED','OUT OF RUNWAY','DOWN ROUND','LIQUIDATED','COLD CALLED','DISRUPTED','WRITTEN OFF','NO EXIT','80% FAIL','DELISTED'];
 const VO=['assets/voice/asteroid.mp3','Warning. Asteroid field ahead.'];
 
-const $=s=>document.querySelector(s);let phase='cover',order=[],shot=[];
+const $=s=>document.querySelector(s);let phase='cover',order=[],shot=[],auto=[];
+const START=900,GAP=320;   // ms: first shot, then time between shots. 12 shots finish in about 5 s
 function setP(p){phase=p;document.body.dataset.p=p;upd()}
 /* audio */
 let ac,mg,nb;
@@ -115,10 +115,10 @@ function speak(d=1700){setTimeout(()=>{if(voOK){vo.currentTime=0;vo.play().catch
 if('speechSynthesis'in window)speechSynthesis.getVoices();
 /* build targets */
 const field=$('#field'),T=[];
-CEOS.forEach((c,i)=>{const el=document.createElement('div');el.className='t';el.style.transitionDelay=(i%6*.07+Math.floor(i/6)*.2)+'s';
+CEOS.forEach((c,i)=>{const el=document.createElement('div');el.className='t';el.style.transitionDelay=(i%6*.04+Math.floor(i/6)*.1)+'s';
  el.innerHTML=`<div class="bob" style="animation-delay:${-(i*.37)%2.6}s"><div class="head"><span class="horn l"></span><span class="horn r"></span><div class="face">${i+1}</div><div class="ret"></div><div class="x">✕</div></div><span class="tag">${c.name}</span></div>`;
  const im=new Image();im.onload=()=>{el.querySelector('.face').textContent='';el.querySelector('.face').appendChild(im)};im.src=c.img;
- el.addEventListener('click',e=>{e.stopPropagation();if(phase==='field')fire(i)});field.appendChild(el);T.push(el)});
+ field.appendChild(el);T.push(el)});
 /* firing order: zig-zag so the gunner sweeps the screen */
 order=[0,7,2,9,4,11,5,10,3,8,1,6];
 function nextTarget(){return order.find(i=>!shot.includes(i))}
@@ -131,19 +131,18 @@ function fire(i){if(i==null||shot.includes(i))return;const el=T[i],r=el.querySel
   const p=document.createElement('div');p.className='pts';p.textContent=HIT[shot.length%HIT.length];p.style.left=x+'px';p.style.top=y+'px';$('#wrap').appendChild(p);setTimeout(()=>p.remove(),1200);
   el.style.setProperty('--rot',(Math.random()<.5?-1:1)*(300+Math.random()*300)+'deg');el.style.transitionDelay='';el.classList.add('dead');
   shot.push(i);$('#left').textContent=CEOS.length-shot.length;lock();upd();
-  if(shot.length===CEOS.length)setTimeout(clear,900)},110)}
-function undo(){if(!shot.length)return;if(phase==='clear'){setP('field');$('#meme').classList.remove('on')}const i=shot.pop();T[i].classList.remove('dead');$('#left').textContent=CEOS.length-shot.length;warn();lock();upd()}
+  if(shot.length===CEOS.length)setTimeout(clear,500)},110)}
+function undo(){auto.forEach(clearTimeout);auto=[];shot.forEach(i=>T[i].classList.remove('dead'));shot=[];$('#left').textContent=CEOS.length;$('#meme').classList.remove('on');warn();setP('standby');lock()}
 function warn(){$('#warnT').textContent='WARNING';$('#warnM').textContent='Asteroid field ahead · objects appear to have LinkedIn profiles'}
-function clear(){if(phase!=='field')return;setP('clear');S.win();const m=$('#meme');m.innerHTML='PATH CLEARED<small>12 CEOs popped. zero feelings considered.</small>';m.classList.remove('on');void m.offsetWidth;m.classList.add('on');$('#warnT').textContent='NOW BOARDING';$('#warnM').textContent='Flight LG 5000 to the Universe of Len Green · everyone, please board'}
+function clear(){if(phase!=='field')return;setP('clear');S.win();const m=$('#meme');m.innerHTML='PATH CLEARED<small>12 CEOs popped. zero feelings considered.</small>';m.classList.remove('on');void m.offsetWidth;m.classList.add('on');$('#warnT').textContent='NOW BOARDING';$('#warnM').textContent='Flight LG 5000 to the Universe of Len Green · everyone, board the plane'}
 function next(){
  if(phase==='cover'){A();const v=$('#bg');v.play().catch(()=>{});if(document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});$('#covc').textContent='READY';setP('standby')}
- else if(phase==='standby'){setP('field');S.alarm();S.chime();speak();setTimeout(lock,1200)}
- else if(phase==='field')fire(nextTarget())}
-function upd(){const n=CEOS.length-shot.length;$('#hN').textContent={cover:'Click the screen once to start',standby:'PRESS → when Mission Control should say “Warning. Asteroid field ahead.”',field:`PRESS SPACE each time the Gunner fires  (${n} left)`,clear:'Done. Astronaut 1: “Path cleared. Everyone, please board.”'}[phase]+'\n'}
+ else if(phase==='standby'){setP('field');S.alarm();auto.push(setTimeout(lock,650));order.forEach((t,n)=>auto.push(setTimeout(()=>fire(t),START+n*GAP)))}}
+function upd(){const n=CEOS.length-shot.length;$('#hN').textContent={cover:'Click the screen once to start',standby:'PRESS → ONCE when Ansh raises the gun. The 12 fall by themselves in 5 seconds.',field:`Running by itself…  (${n} left)`,clear:'Done. Astronaut 1: “Path cleared. Everyone, board the plane.”'}[phase]+'\n'}
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
  if(['arrowright',' ','enter','l','pagedown'].includes(k)){e.preventDefault();next()}
  else if(['arrowleft','backspace','pageup'].includes(k)){e.preventDefault();undo()}
- else if(k==='v')speak(200);else if(k==='h')document.body.classList.toggle('hud');
+ else if(k==='h')document.body.classList.toggle('hud');
  else if(k==='f'){document.fullscreenElement?document.exitFullscreen().catch(()=>{}):document.documentElement.requestFullscreen().catch(()=>{})}});
 addEventListener('click',e=>{if(e.target.closest('#hud'))return;next()});
 addEventListener('contextmenu',e=>{e.preventDefault();undo()});
