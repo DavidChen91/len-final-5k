@@ -60,9 +60,11 @@ body[data-p="law"] #find,body[data-p="smash"] #find,body[data-p="rule2"] #find{o
 #crack{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;filter:drop-shadow(0 0 3px #000)}
 body[data-p="smash"] #crack,body[data-p="rule2"] #crack{opacity:1}
 body[data-p="smash"] #vC,body[data-p="rule2"] #vC{filter:grayscale(.8) contrast(1.3) brightness(.7)}
-body[data-p="landed"] #bug,body[data-p="law"] #bug,body[data-p="smash"] #bug,body[data-p="rule2"] #bug,body[data-p="s2"] #bug{opacity:1}
-#s2{position:absolute;inset:0;display:grid;place-content:end center;text-align:center;background:linear-gradient(#0000 45%,#000c);padding-bottom:9vmin;opacity:0;transition:opacity .5s;pointer-events:none;padding-left:5vw;padding-right:5vw}
-body[data-p="s2"] #s2{opacity:1}
+body[data-p="landed"] #bug,body[data-p="law"] #bug,body[data-p="smash"] #bug,body[data-p="rule2"] #bug,body[data-p="s2"] #bug,body[data-p="s3"] #bug,body[data-p="s3w"] #bug{opacity:1}
+#s2,#s3{position:absolute;inset:0;display:grid;place-content:end center;text-align:center;background:linear-gradient(#0000 45%,#000c);padding-bottom:9vmin;opacity:0;transition:opacity .5s;pointer-events:none;padding-left:5vw;padding-right:5vw}
+body[data-p="s2"] #s2,body[data-p="s3w"] #s3{opacity:1}
+#s3 .b{font-size:min(26vmin,14vw)}
+#slot{position:absolute;inset:0;display:none;place-content:center;text-align:center;background:#000;color:#666;font:600 3vmin/1.5 ui-monospace,monospace}body[data-p="s3v"] #slot.on{display:grid}
 #cabin{position:absolute;inset:0;opacity:0;transition:opacity .4s;overflow:hidden;background:linear-gradient(#34405f,#1a2238 55%,#0c1020)}
 body[data-p="s2"] #cabin{opacity:1}
 #cabin .strip{position:absolute;left:0;right:0;top:0;height:5vh;background:linear-gradient(#cfe6ff,#6f86b8);box-shadow:0 0 8vh #9cc4ff88}
@@ -77,9 +79,9 @@ body[data-p="s2"] #cabin{opacity:1}
 @keyframes bob2{from{transform:scale(-1,-1) translateY(-2vmin) rotate(-12deg)}to{transform:scale(-1,-1) translateY(2vmin) rotate(10deg)}}
 .it{position:absolute;animation:drift var(--t) ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate(-2vmin,-3vmin) rotate(var(--r))}to{transform:translate(3vmin,4vmin) rotate(calc(var(--r) * -1.6))}}
-#s2 .a{font-weight:700;font-size:clamp(16px,4.6vmin,68px);letter-spacing:.04em;text-shadow:0 2px 10px #000}
-#s2 .b{white-space:nowrap;font-family:var(--meme);font-size:min(13vmin,6.4vw);line-height:1;margin-top:2.5vmin;text-transform:uppercase;-webkit-text-stroke:.45vmin #000;paint-order:stroke fill;text-shadow:0 .6vmin 0 #000}
-#s2 .b em{font-style:normal;color:#ffd60a}
+#s2 .a,#s3 .a{font-weight:700;font-size:clamp(16px,4.6vmin,68px);letter-spacing:.04em;text-shadow:0 2px 10px #000}
+#s2 .b,#s3 .b{white-space:nowrap;font-family:var(--meme);font-size:min(13vmin,6.4vw);line-height:1;margin-top:2.5vmin;text-transform:uppercase;-webkit-text-stroke:.45vmin #000;paint-order:stroke fill;text-shadow:0 .6vmin 0 #000}
+#s2 .b em,#s3 .b em{font-style:normal;color:#ffd60a}
 #hT{float:right;font-size:30px;font-weight:800;color:#5f9;line-height:1}
 #bug{position:absolute;left:3.2vmin;top:3vmin;display:flex;align-items:center;gap:1.2vmin;font-weight:700;font-size:clamp(11px,2vmin,28px);letter-spacing:.04em;text-shadow:0 1px 4px #000}
 #bug .live{background:#e01e1e;padding:.3vmin 1.1vmin;border-radius:.4vmin;font-size:.85em}
@@ -144,6 +146,9 @@ body.hud #hud{display:block}#hud b{color:#fb4}
   <video id="vH" src="assets/video/hold.mp4" muted loop playsinline preload="auto"></video>
   <video id="vK" src="assets/video/cheer.mp4" playsinline preload="auto"></video>
   <video id="vC" src="assets/video/surface.mp4" muted loop playsinline preload="auto"></video>
+  <video id="vP" src="assets/video/titan-approach.mp4" muted playsinline preload="auto"></video>
+  <video id="vV" src="assets/video/schlesinger.mp4" playsinline preload="auto"></video>
+  <div id="slot">SCHLESINGER VIDEO · 10 s<br>assets/video/schlesinger.mp4</div>
   <div id="cabin">
     <svg width="0" height="0" style="position:absolute"><defs>
       <g id="croi"><path d="M6 44C4 20 26 4 50 4s46 16 44 40c-8-12-24-18-44-18S14 32 6 44z" fill="#e2a23c" stroke="#7a4a12" stroke-width="4" stroke-linejoin="round"/><path d="M30 9l-6 22M50 5v21M70 9l6 22" stroke="#7a4a12" stroke-width="4" stroke-linecap="round"/></g>
@@ -192,6 +197,7 @@ body.hud #hud{display:block}#hud b{color:#fb4}
    <g stroke-width="5"><path d="M820 430 L600 250 L470 60 L400 0"/><path d="M820 430 L1050 300 L1260 240 L1600 120"/><path d="M820 430 L900 640 L860 780 L900 900"/><path d="M820 430 L560 520 L300 640 L0 700"/><path d="M820 430 L1150 560 L1380 760 L1600 820"/><path d="M820 430 L780 200 L830 0"/></g>
    <g stroke-width="2.5" opacity=".85"><path d="M600 250 L420 300 L260 250 L0 300"/><path d="M1050 300 L1100 140 L1220 0"/><path d="M900 640 L1100 720 L1200 900"/><path d="M560 520 L520 700 L380 900"/><path d="M1150 560 L1330 480 L1600 500"/><path d="M780 200 L640 120 L620 0"/><path d="M700 330 L900 300 L980 400 L940 520 L760 540 L690 440 Z"/><path d="M610 260 L800 190 L1040 290 L1120 540 L910 650 L580 520 Z"/></g></g>
    <circle cx="820" cy="430" r="26" fill="#000"/></svg>
+  <div id="s3"><div><div class="a">WELCOME TO THE UNIVERSE OF LEN GREEN,</div><div class="b"><em>NITROGEN.</em></div></div></div>
   <div id="s2"><div><div class="a">IN THE UNIVERSE OF LEN GREEN…</div><div class="b">THE FLIGHT COMES WITH<br><em>FREE FOOD AND DRINKS</em></div></div></div>
   <div id="cc"></div><div id="sub"></div><div id="notes"></div>
   <div id="beam"></div>
@@ -249,12 +255,12 @@ function fire(i){if(i==null||shot.includes(i))return;const el=T[i],r=el.querySel
   el.style.setProperty('--rot',(Math.random()<.5?-1:1)*(300+Math.random()*300)+'deg');el.style.transitionDelay='';el.classList.add('dead');
   shot.push(i);$('#left').textContent=CEOS.length-shot.length;lock();upd();
   if(shot.length===CEOS.length)setTimeout(clear,500)},110)}
-function undo(){if(['flight','approach','landed','law','smash','rule2','dark','s2'].includes(phase))return gate();if(phase==='gate'){showV(bg);$('#bugT').textContent='LEN GREEN TV · LAUNCH PAD'}auto.forEach(clearTimeout);auto=[];shot.forEach(i=>T[i].classList.remove('dead'));shot=[];$('#left').textContent=CEOS.length;$('#meme').classList.remove('on');warn();setP('standby');lock()}
+function undo(){if(['flight','approach','landed','law','smash','rule2','dark','s2','s3','s3v','s3w'].includes(phase))return gate();if(phase==='gate'){showV(bg);$('#bugT').textContent='LEN GREEN TV · LAUNCH PAD'}auto.forEach(clearTimeout);auto=[];shot.forEach(i=>T[i].classList.remove('dead'));shot=[];$('#left').textContent=CEOS.length;$('#meme').classList.remove('on');warn();setP('standby');lock()}
 function warn(){$('#warnT').textContent='WARNING';$('#warnM').textContent='Asteroid field ahead · objects appear to have LinkedIn profiles'}
 function clear(){if(phase!=='field')return;auto.push(setTimeout(()=>{if(phase==='clear')gate()},1800));setP('clear');S.win();const m=$('#meme');m.innerHTML='PATH CLEARED';m.classList.remove('on');void m.offsetWidth;m.classList.add('on');$('#warnT').textContent='NOW BOARDING';$('#warnM').textContent='Flight LG 5000 to the Universe of Len Green · everyone, board the plane'}
 /* ===== boarding → 3-second flight → scene 1 ===== */
-const LIMIT=240;const vG=$('#vG'),vA=$('#vA'),vH=$('#vH'),vC=$('#vC'),vK=$('#vK'),bg=$('#bg');
-function showV(v){[bg,vG,vA,vH,vC,vK].forEach(x=>{x.classList.toggle('on',x===v);if(x!==v)x.pause()});if(v)v.play().catch(()=>{})}
+const LIMIT=240;const vG=$('#vG'),vA=$('#vA'),vH=$('#vH'),vC=$('#vC'),vK=$('#vK'),vP=$('#vP'),vV=$('#vV'),bg=$('#bg');
+function showV(v){[bg,vG,vA,vH,vC,vK,vP,vV].forEach(x=>{x.classList.toggle('on',x===v);if(x!==v)x.pause()});if(v)v.play().catch(()=>{})}
 function cc(t){$('#cc').innerHTML=t?`<span>${t}</span>`:''}
 function meme(t,sub){const m=$('#meme');m.classList.remove('on');$('#sub').classList.remove('on');if(!t)return;m.innerHTML=t;void m.offsetWidth;m.classList.add('on');$('#sub').innerHTML=sub||'';$('#sub').classList.toggle('on',!!sub)}
 function note(color,ini,app,body){const n=document.createElement('div');n.className='n';n.innerHTML=`<div class="ic" style="background:${color}">${ini}</div><div><div class="tt"><span>${app}</span><small>now</small></div><div class="b">${body}</div></div>`;$('#notes').appendChild(n);requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add('on')));const t=A().currentTime;[1175,1480,1760].forEach((f,i)=>osc('sine',f,f,.5,.22,t+i*.11))}
@@ -281,6 +287,10 @@ function land(rough){setP('landed');engine(false);cc('');white();big();const t=A
 function setRule(n){$('#ft2').textContent='RULE #'+n+" · LEN'S BOOK";$('#ft3').innerHTML=n===1?"IF IT ISN'T BROKEN,<br>BREAK IT.":'&nbsp;<br>&nbsp;'}
 function rule2(){setP('rule2');setRule(2);const t=A().currentTime;[880,1175,1568].forEach((f,i)=>osc('sine',f,f,.4,.22,t+i*.1))}
 function scene2(){setP('s2');$('#black').classList.remove('on');$('#bugT').textContent='LEN GREEN TV · IN-FLIGHT SERVICE';showV(null);const t=A().currentTime;osc('sine',659,659,1.1,.4,t);osc('sine',523,523,1.5,.4,t+.5)}
+vV.addEventListener('error',()=>$('#slot').classList.add('on'));
+function scene3(){setP('s3');$('#bugT').textContent='LEN GREEN TV';vP.currentTime=0;vP.playbackRate=3;showV(vP);auto.push(setTimeout(()=>{if(phase==='s3')clip()},2700))}
+function clip(){setP('s3v');vV.currentTime=0;showV(vV)}
+function welcome(){setP('s3w');vV.pause();vP.playbackRate=.5;vP.currentTime=5.5;showV(vP);auto.push(setTimeout(()=>vP.pause(),4500))}
 function law(){setRule(1);auto.forEach(clearTimeout);auto=[];$('#bugT').textContent='LEN GREEN TV · SURFACE CAM';if(!vC.classList.contains('on')){vC.currentTime=0;showV(vC)}setP('law');meme('');$('#tvs').textContent='NOT BROKEN';const t=A().currentTime;[880,1175,1568].forEach((f,i)=>osc('sine',f,f,.4,.22,t+i*.1))}
 function smash(){setP('smash');const t=A().currentTime;noi(1,.95,t,{t:'highpass',f:1800});osc('sine',120,35,.5,.9,t);for(let i=0;i<12;i++)osc('sine',2500+Math.random()*4500,1800+Math.random()*3000,.22+Math.random()*.5,.16,t+Math.random()*.5);white();big();vC.pause();$('#tvs').textContent='BROKEN ✓'}
 function dark(){setP('dark');const t=A().currentTime;osc('sawtooth',220,30,1.2,.3,t);$('#black').classList.add('on');labels(false)}
@@ -289,10 +299,10 @@ function dark(){setP('dark');const t=A().currentTime;osc('sawtooth',220,30,1.2,.
  if(phase==='approach'){tApp+=1/60;const p=Math.min(1,tApp/24);const alt=300+11700*Math.pow(1-p,2)+(p>=1?Math.sin(now/400)*6:0);$('#alt').textContent=(Math.round(alt/10)*10).toLocaleString('en-US');let k=-1;CC.forEach((c,i)=>{if(tApp>=c[0])k=i});if(k!==ccI){ccI=k;cc(k>=0?CC[k][1]:'')}}
  requestAnimationFrame(tick)})(performance.now());
 function next(){
- if(phase==='clear')return gate();if(phase==='gate')return flight();if(phase==='approach')return land(false);if(phase==='landed')return law();if(phase==='law')return smash();if(phase==='smash')return rule2();if(phase==='rule2')return dark();if(phase==='dark')return scene2();
- if(phase==='cover'){A();prime();bg.play().catch(()=>{});[vG,vA,vH,vC,vK].forEach(v=>{const m=v.muted;v.muted=true;v.play().then(()=>{v.pause();v.currentTime=0;v.muted=m}).catch(()=>{v.muted=m})});if(document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});$('#covc').textContent='READY';setP('standby')}
+ if(phase==='clear')return gate();if(phase==='gate')return flight();if(phase==='approach')return land(false);if(phase==='landed')return law();if(phase==='law')return smash();if(phase==='smash')return rule2();if(phase==='rule2')return dark();if(phase==='dark')return scene2();if(phase==='s2')return scene3();if(phase==='s3')return clip();if(phase==='s3v')return welcome();
+ if(phase==='cover'){A();prime();bg.play().catch(()=>{});[vG,vA,vH,vC,vK,vP,vV].forEach(v=>{const m=v.muted;v.muted=true;v.play().then(()=>{v.pause();v.currentTime=0;v.muted=m}).catch(()=>{v.muted=m})});if(document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});$('#covc').textContent='READY';setP('standby')}
  else if(phase==='standby'){if(!tRun&&tLeft===LIMIT){tRun=true;tPrev=performance.now()}setP('field');auto.push(setTimeout(lock,650));order.forEach((t,n)=>auto.push(setTimeout(()=>fire(t),START+n*GAP)))}}
-function upd(){const n=CEOS.length-shot.length;$('#hN').textContent={cover:'Click the screen once to start',standby:'PRESS → ONCE when Nandika raises the gun. TIMER STARTS. They fall by themselves in 5 seconds.',field:`Running by itself…  (${n} left)`,clear:'Astronaut 1: “Path cleared. Everyone, board the plane.”',gate:'Camera pushes in on the rocket.  PRESS → right after Astronaut 1: “…board the plane.”  (helicopter ready)',flight:'LIFTOFF (4 s), then Mission Control starts by itself. HELICOPTER TAKES OFF NOW',approach:'PRESS → the instant the helicopter touches the floor   (X if it crashes)',landed:'ON THE PLANET.  PRESS → as Astronaut 2 says “First rule of this universe…”',law:'PRESS → the instant the TV is hit',smash:'PRESS → as Astronaut 3 says “Second…”',rule2:'PRESS → THE INSTANT THE ROOM LIGHTS GO OFF',dark:'BLACK · flashlight bit.  PRESS → when the room lights come back ON (scene 2)',s2:'SCENE 2 · Astronaut 4 speaks. Stay here until “…drinking at Rogers tonight.”'}[phase]+'\n'}
+function upd(){const n=CEOS.length-shot.length;$('#hN').textContent={cover:'Click the screen once to start',standby:'PRESS → ONCE when Nandika raises the gun. TIMER STARTS. They fall by themselves in 5 seconds.',field:`Running by itself…  (${n} left)`,clear:'Astronaut 1: “Path cleared. Everyone, board the plane.”',gate:'Camera pushes in on the rocket.  PRESS → right after Astronaut 1: “…board the plane.”  (helicopter ready)',flight:'LIFTOFF (4 s), then Mission Control starts by itself. HELICOPTER TAKES OFF NOW',approach:'PRESS → the instant the helicopter touches the floor   (X if it crashes)',landed:'ON THE PLANET.  PRESS → as Astronaut 2 says “First rule of this universe…”',law:'PRESS → the instant the TV is hit',smash:'PRESS → as Astronaut 3 says “Second…”',rule2:'PRESS → THE INSTANT THE ROOM LIGHTS GO OFF',dark:'BLACK · flashlight bit.  PRESS → when the room lights come back ON (scene 2)',s2:'SCENE 2 · Astronaut 4 speaks.  PRESS → after “…drinking at Rogers tonight.”',s3:'Flying to the next planet (3 s), then the Schlesinger video starts by itself',s3v:'SCHLESINGER VIDEO (10 s) → “obvious…” beat builds.  PRESS → ON THE DROP (Old Town Road)',s3w:'WELCOME, NITROGEN · pony trots across the room'}[phase]+'\n'}
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
  if(['arrowright',' ','enter','l','pagedown'].includes(k)){e.preventDefault();next()}
  else if(['arrowleft','backspace','pageup'].includes(k)){e.preventDefault();undo()}
