@@ -6,20 +6,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{--sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;--meme:Impact,"Haettenschweiler","Arial Narrow Bold","Anton",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-*{box-sizing:border-box}html,body{height:100%;margin:0}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{height:100%;margin:0}
 body{background:#000;color:#fff;font-family:var(--sys);overflow:hidden;cursor:none;user-select:none}body.hud{cursor:crosshair}
 #wrap{position:fixed;inset:0}
 #wrap.shake{animation:shake .35s linear}
 @keyframes shake{20%{transform:translate(-9px,5px)}40%{transform:translate(9px,-6px)}60%{transform:translate(-6px,-4px)}80%{transform:translate(5px,4px)}}
 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}video.on{opacity:1}
-#bg{filter:brightness(.55) saturate(.8)}
-#vG.warp{transition:transform 3s cubic-bezier(.7,0,1,.5),filter 3s ease-in,opacity .3s;transform:scale(7);filter:blur(6px) brightness(2.2)}
+#bg{filter:brightness(.8);transform-origin:50% 78%;transition:transform 2.6s ease-in-out,opacity .3s}body[data-p="gate"] #bg{transform:scale(1.9)}
+
 #vC.zoom{transition:transform 6s linear,opacity .05s;transform:scale(1.18)}
 .vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,#000c)}
 .ov,.g,.fl,.ap{opacity:0;transition:opacity .4s}body[data-p="field"] .ov,body[data-p="clear"] .ov,body[data-p="gate"] .g,body[data-p="flight"] .fl,body[data-p="approach"] .ap{opacity:1}
 body[data-p="approach"] #bug,body[data-p="flight"] #bug,body[data-p="gate"] #bug{opacity:1}
 #field{transition:opacity .3s}body:not([data-p="field"]):not([data-p="clear"]):not([data-p="standby"]):not([data-p="cover"]) #field{opacity:0}
-#gate{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#0007;pointer-events:none}
+#gate{position:absolute;left:0;right:0;top:7vmin;text-align:center;pointer-events:none}
 #gate h2{font-family:var(--meme);font-weight:400;font-size:clamp(40px,15vmin,230px);line-height:.95;margin:0;color:#ffd60a;-webkit-text-stroke:.4vmin #000;paint-order:stroke fill}
 #gate .r{font-weight:800;font-size:clamp(16px,4.4vmin,64px);margin-top:2vmin;text-shadow:0 2px 8px #000}
 #gate .s{font-family:var(--mono);font-size:clamp(11px,2.3vmin,32px);margin-top:3vmin;opacity:.9;letter-spacing:.06em;text-shadow:0 2px 6px #000}
@@ -43,6 +43,24 @@ body[data-p="approach"] #bug,body[data-p="flight"] #bug,body[data-p="gate"] #bug
 #black{position:fixed;inset:0;background:#000;z-index:20;opacity:0;pointer-events:none;transition:opacity .1s}#black.on{opacity:1}
 #white{position:fixed;inset:0;background:#fff;z-index:19;opacity:0;pointer-events:none}#white.on{animation:wf .5s ease-out}@keyframes wf{0%{opacity:1}100%{opacity:0}}
 #wrap.big{animation:bigshake .9s cubic-bezier(.36,.07,.19,.97)}@keyframes bigshake{10%,90%{transform:translate(-4px,2px)}20%,80%{transform:translate(8px,-4px)}30%,50%,70%{transform:translate(-16px,7px) rotate(-.5deg)}40%,60%{transform:translate(16px,-7px) rotate(.5deg)}}
+#ann{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;transform:translate(-50%,-100%) scale(.6);opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.2,1.5,.4,1);text-align:center;font-weight:800;text-transform:uppercase;font-size:clamp(13px,3vmin,44px);letter-spacing:.02em;text-shadow:0 2px 6px #000,0 0 2px #000;white-space:nowrap}
+.lab.on{opacity:1;transform:translate(-50%,-100%)}
+.lab::after{content:"";display:block;width:.5vmin;height:6vmin;background:#fff;margin:.8vmin auto 0;box-shadow:0 0 6px #000}
+.lab small{display:block;font-size:.6em;font-weight:600;opacity:.9}
+#find{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);opacity:0;transition:opacity .3s,transform .4s cubic-bezier(.2,1.4,.4,1);text-align:center;padding:4vmin 7vmin;text-shadow:0 2px 10px #000,0 0 3px #000;white-space:nowrap}
+body[data-p="law"] #find,body[data-p="smash"] #find{opacity:1;transform:translate(-50%,-50%)}
+#find .br{position:absolute;inset:0;border:.6vmin solid #fff;border-top:0;border-bottom:0;box-shadow:0 0 12px #0008}
+#find .br::before,#find .br::after{content:"";position:absolute;left:0;right:0;height:.6vmin;background:linear-gradient(90deg,#fff 0 8%,transparent 8% 92%,#fff 92%)}#find .br::before{top:0}#find .br::after{bottom:0}
+#find .ft1{font-size:clamp(11px,2.3vmin,32px);letter-spacing:.14em;font-weight:600}
+#find .ft2{font-family:var(--meme);font-size:clamp(20px,6vmin,90px);color:#ffd60a;margin-top:1vmin}
+#find .ft3{font-family:var(--meme);font-size:clamp(34px,11.5vmin,170px);line-height:.98}
+#find .st{margin-top:2.4vmin;font-family:var(--mono);font-weight:700;font-size:clamp(12px,2.8vmin,40px);letter-spacing:.06em}
+#find .st b{color:#5f9}body[data-p="smash"] #find .st b{color:#ff3b30}
+#crack{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;filter:drop-shadow(0 0 3px #000)}
+body[data-p="smash"] #crack{opacity:1}
+body[data-p="smash"] #vC{filter:grayscale(.8) contrast(1.3) brightness(.7)}
+body[data-p="landed"] #bug,body[data-p="law"] #bug,body[data-p="smash"] #bug{opacity:1}
 #hT{float:right;font-size:30px;font-weight:800;color:#5f9;line-height:1}
 #bug{position:absolute;left:3.2vmin;top:3vmin;display:flex;align-items:center;gap:1.2vmin;font-weight:700;font-size:clamp(11px,2vmin,28px);letter-spacing:.04em;text-shadow:0 1px 4px #000}
 #bug .live{background:#e01e1e;padding:.3vmin 1.1vmin;border-radius:.4vmin;font-size:.85em}
@@ -55,8 +73,8 @@ body[data-p="approach"] #bug,body[data-p="flight"] #bug,body[data-p="gate"] #bug
 #warn i{font-style:normal;background:#fff;color:#c8102e;padding:.2vmin 1.4vmin;font-size:.7em;letter-spacing:.06em;animation:bl 1s steps(2) infinite}
 body[data-p="clear"] #warn{background:#0b7a4b}body[data-p="clear"] #warn i{color:#0b7a4b;animation:none}
 /* targets */
-#field{position:absolute;left:0;right:0;top:13vmin;bottom:11vmin;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr;place-items:center;padding:0 5vw}
-.t{--d:min(19vmin,13vw);position:relative;width:var(--d);text-align:center;transform:translateY(-120vh);transition:transform .5s cubic-bezier(.2,1.2,.4,1)}
+#field{position:absolute;left:50%;transform:translateX(-50%);width:min(128vmin,94vw);top:30vmin;bottom:3vmin;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;place-items:center}
+.t{--d:min(20vmin,14vw);position:relative;width:var(--d);text-align:center;transform:translateY(-120vh);transition:transform .5s cubic-bezier(.2,1.2,.4,1)}
 body[data-p="field"] .t,body[data-p="clear"] .t{transform:none}
 .t .bob{animation:bob 2.6s ease-in-out infinite alternate}
 @keyframes bob{from{transform:translate(-1.2vmin,-.8vmin) rotate(-3deg)}to{transform:translate(1.2vmin,.8vmin) rotate(3deg)}}
@@ -101,20 +119,27 @@ body.hud #hud{display:block}#hud b{color:#fb4}
 </head>
 <body data-p="cover">
 <div id="wrap">
-  <video id="bg" class="on" src="assets/video/asteroid.mp4" muted loop playsinline preload="auto"></video>
-  <video id="vG" src="assets/video/cruise.mp4" muted loop playsinline preload="auto"></video>
+  <video id="bg" class="on" src="assets/video/pad.mp4" muted loop playsinline preload="auto"></video>
+  <video id="vG" src="assets/video/launch.mp4" muted playsinline preload="auto"></video>
   <video id="vA" src="assets/video/descent.mp4" muted playsinline preload="auto"></video>
   <video id="vH" src="assets/video/hold.mp4" muted loop playsinline preload="auto"></video>
-  <video id="vC" src="assets/video/cheer.mp4" loop playsinline preload="auto"></video>
+  <video id="vK" src="assets/video/cheer.mp4" playsinline preload="auto"></video>
+  <video id="vC" src="assets/video/surface.mp4" muted loop playsinline preload="auto"></video>
   <div class="vig"></div>
-  <div id="bug" class="ov"><span class="live">LIVE</span><span class="dot"></span><span id="bugT">LEN GREEN TV · FORWARD CAM</span></div>
-  <div id="tel" class="ov"><div class="k">HOSTILE CEOs</div><div class="v"><span id="left">12</span><small> / 12</small></div></div>
+  <div id="bug" class="ov"><span class="live">LIVE</span><span class="dot"></span><span id="bugT">LEN GREEN TV · LAUNCH PAD</span></div>
+  <div id="tel" class="ov"><div class="k">CEOs LEFT</div><div class="v"><span id="left">10</span><small> / 10</small></div></div>
   <div id="field"></div>
-  <div id="warn" class="ov"><i id="warnT">WARNING</i><span id="warnM">Asteroid field ahead · objects appear to have LinkedIn profiles</span></div>
-  <div id="gate" class="g"><div><h2>NOW BOARDING</h2><div class="r">FLIGHT LG 5000 → THE UNIVERSE OF LEN GREEN</div><div class="s">GATE <b>5K</b> · SEATING <b>WHEREVER LEN CAN SEE YOU</b> · CARRY-ON <b>1 HORSE MAX</b></div></div></div>
-  <div id="ftime" class="fl"><div><div class="k">FLIGHT TIME</div><div class="v"><span id="ft">0.0</span>s</div></div></div>
+  <div id="warn" hidden><i id="warnT">WARNING</i><span id="warnM">Asteroid field ahead · objects appear to have LinkedIn profiles</span></div>
+  <div id="gate" class="g"><div><h2>BOARDING</h2></div></div>
+  <div id="ftime" hidden><div><div class="k">FLIGHT TIME</div><div class="v"><span id="ft">0.0</span>s</div></div></div>
   <div id="tel2" class="ap"><div class="k">ALTITUDE ABOVE LEN</div><div class="v"><span id="alt">12,000</span><span class="u"> FT</span></div></div>
   <div id="l3" class="ap"><span class="a">Flight 5000 on final approach</span><span class="b">Destination: The Universe of Len Green</span></div>
+  <div id="ann"></div>
+  <div id="find"><div class="br"></div><div class="ft2">RULE #1 · LEN'S BOOK</div><div class="ft3">IF IT ISN'T BROKEN,<br>BREAK IT.</div><b id="tvs" hidden></b></div>
+  <svg id="crack" viewBox="0 0 1600 900" preserveAspectRatio="none"><g fill="none" stroke="#fff" stroke-linejoin="bevel">
+   <g stroke-width="5"><path d="M820 430 L600 250 L470 60 L400 0"/><path d="M820 430 L1050 300 L1260 240 L1600 120"/><path d="M820 430 L900 640 L860 780 L900 900"/><path d="M820 430 L560 520 L300 640 L0 700"/><path d="M820 430 L1150 560 L1380 760 L1600 820"/><path d="M820 430 L780 200 L830 0"/></g>
+   <g stroke-width="2.5" opacity=".85"><path d="M600 250 L420 300 L260 250 L0 300"/><path d="M1050 300 L1100 140 L1220 0"/><path d="M900 640 L1100 720 L1200 900"/><path d="M560 520 L520 700 L380 900"/><path d="M1150 560 L1330 480 L1600 500"/><path d="M780 200 L640 120 L620 0"/><path d="M700 330 L900 300 L980 400 L940 520 L760 540 L690 440 Z"/><path d="M610 260 L800 190 L1040 290 L1120 540 L910 650 L580 520 Z"/></g></g>
+   <circle cx="820" cy="430" r="26" fill="#000"/></svg>
   <div id="cc"></div><div id="sub"></div><div id="notes"></div>
   <div id="beam"></div>
   <div id="meme"></div>
@@ -128,12 +153,12 @@ X rough landing · B blackout · T timer · R reset timer · F fullscreen · H h
 (()=>{
 /* ===== EDIT HERE: the 12 CEOs. Put photos in assets/img/ceo-01.jpg … ceo-12.jpg (square, face centred).
    name = the label under the face. Missing photos show a number instead. ===== */
-const CEOS=Array.from({length:12},(_,i)=>({name:'TEAM '+(i+1)+' CEO',img:`assets/img/ceo-${String(i+1).padStart(2,'0')}.jpg`}));
+const CEOS=[2,3,4,5,6,7,9,10,11,12].map((t,i)=>({name:'TEAM '+t,img:`assets/img/ceo-${String(i+1).padStart(2,'0')}.jpg`}));
 const HIT=['POPPED','ACQUIRED','PIVOTED','OUT OF RUNWAY','DOWN ROUND','LIQUIDATED','COLD CALLED','DISRUPTED','WRITTEN OFF','NO EXIT','80% FAIL','DELISTED'];
 const VO=['assets/voice/asteroid.mp3','Warning. Asteroid field ahead.'];
 
 const $=s=>document.querySelector(s);let phase='cover',order=[],shot=[],auto=[];
-const START=900,GAP=320;   // ms: first shot, then time between shots. 12 shots finish in about 5 s
+const START=900,GAP=390;   // ms: first shot, then time between shots. 12 shots finish in about 5 s
 function setP(p){phase=p;document.body.dataset.p=p;upd()}
 /* audio */
 let ac,mg,nb;
@@ -154,12 +179,12 @@ function speak(d=1700){setTimeout(()=>{if(voOK){vo.currentTime=0;vo.play().catch
 if('speechSynthesis'in window)speechSynthesis.getVoices();
 /* build targets */
 const field=$('#field'),T=[];
-CEOS.forEach((c,i)=>{const el=document.createElement('div');el.className='t';el.style.transitionDelay=(i%6*.04+Math.floor(i/6)*.1)+'s';
+CEOS.forEach((c,i)=>{const el=document.createElement('div');el.className='t';el.style.transitionDelay=(i%5*.04+Math.floor(i/5)*.1)+'s';
  el.innerHTML=`<div class="bob" style="animation-delay:${-(i*.37)%2.6}s"><div class="head"><span class="horn l"></span><span class="horn r"></span><div class="face">${i+1}</div><div class="ret"></div><div class="x">✕</div></div><span class="tag">${c.name}</span></div>`;
  const im=new Image();im.onload=()=>{el.querySelector('.face').textContent='';el.querySelector('.face').appendChild(im)};im.src=c.img;
  field.appendChild(el);T.push(el)});
 /* firing order: zig-zag so the gunner sweeps the screen */
-order=[0,7,2,9,4,11,5,10,3,8,1,6];
+order=[0,6,2,8,4,9,3,7,1,5];
 function nextTarget(){return order.find(i=>!shot.includes(i))}
 function lock(){T.forEach((el,i)=>el.classList.toggle('lock',phase==='field'&&i===nextTarget()))}
 function fx(){const w=$('#wrap');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');const f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
@@ -167,16 +192,16 @@ function fire(i){if(i==null||shot.includes(i))return;const el=T[i],r=el.querySel
  const x0=innerWidth/2,y0=innerHeight*1.02,b=$('#beam');b.style.width=Math.hypot(x-x0,y-y0)+'px';b.style.transform=`translate(${x0}px,${y0}px) rotate(${Math.atan2(y-y0,x-x0)}rad)`;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
  S.laser();S.pop();S.fall();
  setTimeout(()=>{fx();const bo=document.createElement('div');bo.className='boom';bo.style.left=x+'px';bo.style.top=y+'px';$('#wrap').appendChild(bo);setTimeout(()=>bo.remove(),600);
-  const p=document.createElement('div');p.className='pts';p.textContent=HIT[shot.length%HIT.length];p.style.left=x+'px';p.style.top=y+'px';$('#wrap').appendChild(p);setTimeout(()=>p.remove(),1200);
+  
   el.style.setProperty('--rot',(Math.random()<.5?-1:1)*(300+Math.random()*300)+'deg');el.style.transitionDelay='';el.classList.add('dead');
   shot.push(i);$('#left').textContent=CEOS.length-shot.length;lock();upd();
   if(shot.length===CEOS.length)setTimeout(clear,500)},110)}
-function undo(){if(['flight','approach','landed','law','smash','dark'].includes(phase))return gate();if(phase==='gate'){showV(bg);$('#bugT').textContent='LEN GREEN TV · FORWARD CAM'}auto.forEach(clearTimeout);auto=[];shot.forEach(i=>T[i].classList.remove('dead'));shot=[];$('#left').textContent=CEOS.length;$('#meme').classList.remove('on');warn();setP('standby');lock()}
+function undo(){if(['flight','approach','landed','law','smash','dark'].includes(phase))return gate();if(phase==='gate'){showV(bg);$('#bugT').textContent='LEN GREEN TV · LAUNCH PAD'}auto.forEach(clearTimeout);auto=[];shot.forEach(i=>T[i].classList.remove('dead'));shot=[];$('#left').textContent=CEOS.length;$('#meme').classList.remove('on');warn();setP('standby');lock()}
 function warn(){$('#warnT').textContent='WARNING';$('#warnM').textContent='Asteroid field ahead · objects appear to have LinkedIn profiles'}
-function clear(){if(phase!=='field')return;auto.push(setTimeout(()=>{if(phase==='clear')gate()},2600));setP('clear');S.win();const m=$('#meme');m.innerHTML='PATH CLEARED<small>12 CEOs popped. zero feelings considered.</small>';m.classList.remove('on');void m.offsetWidth;m.classList.add('on');$('#warnT').textContent='NOW BOARDING';$('#warnM').textContent='Flight LG 5000 to the Universe of Len Green · everyone, board the plane'}
+function clear(){if(phase!=='field')return;auto.push(setTimeout(()=>{if(phase==='clear')gate()},1800));setP('clear');S.win();const m=$('#meme');m.innerHTML='PATH CLEARED';m.classList.remove('on');void m.offsetWidth;m.classList.add('on');$('#warnT').textContent='NOW BOARDING';$('#warnM').textContent='Flight LG 5000 to the Universe of Len Green · everyone, board the plane'}
 /* ===== boarding → 3-second flight → scene 1 ===== */
-const LIMIT=240;const vG=$('#vG'),vA=$('#vA'),vH=$('#vH'),vC=$('#vC'),bg=$('#bg');
-function showV(v){[bg,vG,vA,vH,vC].forEach(x=>{x.classList.toggle('on',x===v);if(x!==v)x.pause()});if(v)v.play().catch(()=>{})}
+const LIMIT=240;const vG=$('#vG'),vA=$('#vA'),vH=$('#vH'),vC=$('#vC'),vK=$('#vK'),bg=$('#bg');
+function showV(v){[bg,vG,vA,vH,vC,vK].forEach(x=>{x.classList.toggle('on',x===v);if(x!==v)x.pause()});if(v)v.play().catch(()=>{})}
 function cc(t){$('#cc').innerHTML=t?`<span>${t}</span>`:''}
 function meme(t,sub){const m=$('#meme');m.classList.remove('on');$('#sub').classList.remove('on');if(!t)return;m.innerHTML=t;void m.offsetWidth;m.classList.add('on');$('#sub').innerHTML=sub||'';$('#sub').classList.toggle('on',!!sub)}
 function note(color,ini,app,body){const n=document.createElement('div');n.className='n';n.innerHTML=`<div class="ic" style="background:${color}">${ini}</div><div><div class="tt"><span>${app}</span><small>now</small></div><div class="b">${body}</div></div>`;$('#notes').appendChild(n);requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add('on')));const t=A().currentTime;[1175,1480,1760].forEach((f,i)=>osc('sine',f,f,.5,.22,t+i*.11))}
@@ -185,30 +210,30 @@ function big(){const w=$('#wrap');w.classList.remove('big','shake');void w.offse
 let eng=null;function engine(on){if(eng){const e=eng;e.g.gain.setTargetAtTime(.0001,ac.currentTime,.3);setTimeout(()=>{try{e.s.stop()}catch(_){}},2000);eng=null}if(!on)return;A();const g=ac.createGain();g.gain.value=.0001;g.connect(mg);const s=ac.createBufferSource();s.buffer=nb;s.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=300;s.connect(lp);lp.connect(g);s.start();g.gain.setTargetAtTime(.28,ac.currentTime,1.5);eng={g,s}}
 const VO2=['assets/voice/landing.mp3','Ladies and gentlemen, please remain seated. We are now landing in the Universe of Len Green.'];
 const vo2=new Audio();let vo2OK=false;vo2.addEventListener('canplaythrough',()=>vo2OK=true,{once:true});vo2.src=VO2[0];
-function speak2(){S.chime();setTimeout(()=>{if(vo2OK){vo2.currentTime=0;vo2.play().catch(()=>{});return}if(!('speechSynthesis'in window))return;const u=new SpeechSynthesisUtterance(VO2[1]);u.rate=.86;u.pitch=.7;const vs=speechSynthesis.getVoices();const v=vs.find(v=>/en[-_]US/i.test(v.lang)&&/Google US|Samantha|Alex|Aaron|Microsoft (David|Mark|Guy)/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)},1500)}
+function speak2(){S.chime();setTimeout(()=>{if(vo2OK){vo2.currentTime=0;vo2.volume=1;vo2.play().catch(()=>{});return}if(!('speechSynthesis'in window))return;const u=new SpeechSynthesisUtterance(VO2[1]);u.rate=.86;u.pitch=.7;const vs=speechSynthesis.getVoices();const v=vs.find(v=>/en[-_]US/i.test(v.lang)&&/Google US|Samantha|Alex|Aaron|Microsoft (David|Mark|Guy)/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)},900)}
 let tLeft=LIMIT,tRun=false,tPrev=0,tApp=0,ccI=-1,tFl=0;
-const CC=[[0,'[CAPTAIN] Total flight time: three seconds. We hope you enjoyed it.'],[3.4,'[MISSION CONTROL] Ladies and gentlemen, please remain seated.'],[7.4,'We are now landing in the Universe of Len Green.'],[11.5,'[CONTROL] Attendance has been taken.'],[14.5,'[CONTROL] Cold calls are armed.'],[17.5,'[CONTROL] We are seeing significant friends of Len.'],[21,'[CONTROL] Holding at 300 feet for the Commander.']];
-function gate(){auto.forEach(clearTimeout);auto=[];meme('');cc('');$('#notes').innerHTML='';$('#black').classList.remove('on');engine(false);vG.classList.remove('warp');vC.classList.remove('zoom');$('#bugT').textContent='LEN GREEN TV · GATE CAM';showV(vG);setP('gate')}
-function flight(){setP('flight');tFl=0;$('#bugT').textContent='LEN GREEN TV · IN FLIGHT';void vG.offsetWidth;vG.classList.add('warp');const t=A().currentTime;noi(3,.7,t,{t:'bandpass',f:200,f1:3000});osc('sawtooth',60,400,3,.25,t,.5);
- auto.push(setTimeout(approach,3000))}
-function approach(){white();S.pop();tApp=0;ccI=-1;$('#bugT').textContent='LEN GREEN TV · DESCENT CAM';vA.currentTime=0;showV(vA);vG.classList.remove('warp');engine(true);speak2();setP('approach');if(!tRun&&tLeft===LIMIT){tRun=true;tPrev=performance.now()}}
+const CC=[[1,'[MISSION CONTROL] Ladies and gentlemen, please remain seated.'],[4.6,'We are now landing in the Universe of Len Green.'],[9.5,'']];
+function gate(){auto.forEach(clearTimeout);auto=[];labels(false);meme('');cc('');$('#notes').innerHTML='';$('#black').classList.remove('on');engine(false);$('#bugT').textContent='LEN GREEN TV · LAUNCH PAD';showV(bg);setP('gate')}
+function flight(){setP('flight');$('#bugT').textContent='LEN GREEN TV · LIFTOFF';vG.currentTime=0;showV(vG);big();const t=A().currentTime;noi(3.8,1.1,t,{t:'lowpass',f:500,f1:120});osc('sine',50,34,3.8,.9,t,.2);
+ auto.push(setTimeout(approach,3700))}
+function approach(){white();S.pop();tApp=0;ccI=-1;$('#bugT').textContent='LEN GREEN TV · DESCENT CAM';vA.currentTime=0;showV(vA);engine(true);speak2();setP('approach');if(!tRun&&tLeft===LIMIT){tRun=true;tPrev=performance.now()}}
 vA.addEventListener('ended',()=>{if(phase==='approach'){vH.currentTime=0;showV(vH)}});
+function labels(){}
 function land(rough){setP('landed');engine(false);cc('');white();big();const t=A().currentTime;noi(4,1.3,t,{t:'lowpass',f:75,f1:38});osc('sine',46,28,4,1,t,.1);osc('sine',95,38,1.1,1,t);
- vC.currentTime=0;vC.volume=1;vC.classList.remove('zoom');showV(vC);requestAnimationFrame(()=>vC.classList.add('zoom'));
- meme(rough?'WE CRASHED':'TOUCHDOWN',rough?"they're cheering anyway. do not tell Len.":'actual NASA engineers. reacting to a toy helicopter.');
- auto.push(setTimeout(()=>{if(phase==='landed')vC.volume=.35},5500))}
-function law(){setP('law');meme('');vC.volume=.12;note('#0b7a4b','LG',"Len's Book","<b>Rule #1:</b> If something isn't broken, break it.")}
-function smash(){setP('smash');const t=A().currentTime;noi(1,.95,t,{t:'highpass',f:1800});osc('sine',120,35,.5,.9,t);for(let i=0;i<12;i++)osc('sine',2500+Math.random()*4500,1800+Math.random()*3000,.22+Math.random()*.5,.16,t+Math.random()*.5);white();big();meme('BROKEN.');auto.push(setTimeout(()=>note('#3d95ce','V','Venmo','You paid <b>Best Buy</b> $499.00 — “1 television. it was working fine.”'),1100))}
-function dark(){setP('dark');const t=A().currentTime;osc('sawtooth',220,30,1.2,.3,t);vC.pause();$('#black').classList.add('on');$('#notes').innerHTML='';meme('')}
+ $('#bugT').textContent='LEN GREEN TV · MISSION CONTROL';vK.currentTime=0;vK.volume=1;showV(vK);meme(rough?'WE CRASHED':'TOUCHDOWN');
+ auto.push(setTimeout(()=>{if(phase!=='landed')return;meme('');$('#bugT').textContent='LEN GREEN TV · SURFACE CAM';vC.currentTime=0;showV(vC)},1800))}
+function law(){auto.forEach(clearTimeout);auto=[];$('#bugT').textContent='LEN GREEN TV · SURFACE CAM';if(!vC.classList.contains('on')){vC.currentTime=0;showV(vC)}setP('law');meme('');$('#tvs').textContent='NOT BROKEN';const t=A().currentTime;[880,1175,1568].forEach((f,i)=>osc('sine',f,f,.4,.22,t+i*.1))}
+function smash(){setP('smash');const t=A().currentTime;noi(1,.95,t,{t:'highpass',f:1800});osc('sine',120,35,.5,.9,t);for(let i=0;i<12;i++)osc('sine',2500+Math.random()*4500,1800+Math.random()*3000,.22+Math.random()*.5,.16,t+Math.random()*.5);white();big();vC.pause();$('#tvs').textContent='BROKEN ✓'}
+function dark(){setP('dark');const t=A().currentTime;osc('sawtooth',220,30,1.2,.3,t);$('#black').classList.add('on');labels(false)}
 (function tick(now){if(tRun){tLeft-=(now-tPrev)/1000;tPrev=now}const s=Math.ceil(Math.abs(tLeft));$('#hT').textContent=(tLeft<0?'−':'')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
  if(phase==='flight'){tFl=Math.min(3,tFl+1/60);$('#ft').textContent=tFl.toFixed(1)}
  if(phase==='approach'){tApp+=1/60;const p=Math.min(1,tApp/24);const alt=300+11700*Math.pow(1-p,2)+(p>=1?Math.sin(now/400)*6:0);$('#alt').textContent=(Math.round(alt/10)*10).toLocaleString('en-US');let k=-1;CC.forEach((c,i)=>{if(tApp>=c[0])k=i});if(k!==ccI){ccI=k;cc(k>=0?CC[k][1]:'')}}
  requestAnimationFrame(tick)})(performance.now());
 function next(){
  if(phase==='clear')return gate();if(phase==='gate')return flight();if(phase==='approach')return land(false);if(phase==='landed')return law();if(phase==='law')return smash();if(phase==='smash')return dark();
- if(phase==='cover'){A();bg.play().catch(()=>{});[vG,vA,vH,vC].forEach(v=>{const m=v.muted;v.muted=true;v.play().then(()=>{v.pause();v.currentTime=0;v.muted=m}).catch(()=>{v.muted=m})});if(document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});$('#covc').textContent='READY';setP('standby')}
- else if(phase==='standby'){setP('field');S.alarm();auto.push(setTimeout(lock,650));order.forEach((t,n)=>auto.push(setTimeout(()=>fire(t),START+n*GAP)))}}
-function upd(){const n=CEOS.length-shot.length;$('#hN').textContent={cover:'Click the screen once to start',standby:'PRESS → ONCE when Ansh raises the gun. The 12 fall by themselves in 5 seconds.',field:`Running by itself…  (${n} left)`,clear:'Astronaut 1: “Path cleared. Everyone, board the plane.”  (boarding screen comes up by itself)',gate:'BOARDING · holds while the class walks in.  PRESS → when everyone is seated and the helicopter is ready',flight:'3-second flight, then Mission Control starts by itself. HELICOPTER TAKES OFF NOW',approach:'PRESS → the instant the helicopter touches the floor   (X if it crashes)',landed:'PRESS → as Astronaut 2 says “First rule of this universe…”',law:'PRESS → the instant the TV is hit',smash:'PRESS → when the room lights go OFF (“Second…”)',dark:'BLACK · flashlight bit. End of scene 1.'}[phase]+'\n'}
+ if(phase==='cover'){A();bg.play().catch(()=>{});[vG,vA,vH,vC,vK].forEach(v=>{const m=v.muted;v.muted=true;v.play().then(()=>{v.pause();v.currentTime=0;v.muted=m}).catch(()=>{v.muted=m})});if(document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});$('#covc').textContent='READY';setP('standby')}
+ else if(phase==='standby'){if(!tRun&&tLeft===LIMIT){tRun=true;tPrev=performance.now()}setP('field');auto.push(setTimeout(lock,650));order.forEach((t,n)=>auto.push(setTimeout(()=>fire(t),START+n*GAP)))}}
+function upd(){const n=CEOS.length-shot.length;$('#hN').textContent={cover:'Click the screen once to start',standby:'PRESS → ONCE when Nandika raises the gun. TIMER STARTS. They fall by themselves in 5 seconds.',field:`Running by itself…  (${n} left)`,clear:'Astronaut 1: “Path cleared. Everyone, board the plane.”',gate:'Camera pushes in on the rocket.  PRESS → right after Astronaut 1: “…board the plane.”  (helicopter ready)',flight:'LIFTOFF (4 s), then Mission Control starts by itself. HELICOPTER TAKES OFF NOW',approach:'PRESS → the instant the helicopter touches the floor   (X if it crashes)',landed:'ON THE PLANET.  PRESS → as Astronaut 2 says “First rule of this universe…”',law:'PRESS → the instant the TV is hit',smash:'PRESS → when the room lights go OFF (“Second…”)',dark:'BLACK · flashlight bit. End of scene 1.'}[phase]+'\n'}
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
  if(['arrowright',' ','enter','l','pagedown'].includes(k)){e.preventDefault();next()}
  else if(['arrowleft','backspace','pageup'].includes(k)){e.preventDefault();undo()}
