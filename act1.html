@@ -80,6 +80,15 @@ body[data-p="s4d"] #s4{opacity:1}
 #s4 .a{font-weight:700;font-size:clamp(16px,4.6vmin,68px);letter-spacing:.04em;text-shadow:0 2px 10px #000}
 #s4 .b{white-space:nowrap;font-family:var(--meme);font-size:min(15vmin,7.6vw);line-height:1;margin-top:2.5vmin;-webkit-text-stroke:.45vmin #000;paint-order:stroke fill;text-shadow:0 .6vmin 0 #000}#s4 .b em{font-style:normal;color:#ffd60a}
 body[data-p="s4v"] #slot.on{display:grid}
+#vL{object-fit:contain;background:#000}
+body[data-p="s5"] #warp{display:block}
+body[data-p="s5"] #warp b{background:radial-gradient(circle at 35% 30%,#ffc2a3,#c45a3c 45%,#5a1f12);box-shadow:0 0 8vmin #ff9a7088}
+#saus{position:absolute;inset:0;opacity:0;transition:opacity .3s;overflow:hidden;background:linear-gradient(#5b2a6e,#d9668a 40%,#ffb38a 70%)}
+body[data-p="s5p"] #saus{opacity:1}
+#saus .it{scale:1.6}
+#saus .pl3{position:absolute;right:7vw;top:5vh;width:30vmin}
+#saus .sl{position:absolute;left:0;bottom:0;width:100%;height:100%}
+#saus .ttl{position:absolute;left:0;right:0;bottom:9vh;text-align:center;font-family:var(--meme);font-size:min(18vmin,9.5vw);line-height:1;color:#ffd60a;-webkit-text-stroke:.6vmin #000;paint-order:stroke fill;text-shadow:0 .8vmin 0 #000}
 #west{position:absolute;inset:0;opacity:0;transition:opacity .25s;overflow:hidden;background:linear-gradient(#2b1055 0%,#7a1f5c 28%,#e2582a 55%,#ffb347 72%,#ffd98a 82%)}
 body[data-p="s3w"] #west{opacity:1}
 #west .sun{position:absolute;left:50%;top:38vh;width:46vmin;height:46vmin;margin-left:-23vmin;border-radius:50%;background:radial-gradient(#fff6c8,#ffd23f 55%,#ff8a1f);box-shadow:0 0 12vmin #ffb347}
@@ -238,6 +247,21 @@ body.hud #hud{display:block}#hud b{color:#fb4}
   </div>
   <div id="s4"><div><div class="a">IN THIS UNIVERSE, WE MAKE OUR MISTAKES ON</div><div class="b"><em>SOMEONE ELSE'S DIME</em></div></div></div>
   <video id="vL" src="assets/video/lgrac.mp4" playsinline preload="auto"></video>
+  <div id="saus">
+    <svg width="0" height="0" style="position:absolute"><defs><g id="sg"><path d="M6 30l-10-12M6 30l-12 8M194 30l10-12M194 30l12 8" stroke="#5a1f12" stroke-width="6" stroke-linecap="round"/><rect x="6" y="4" width="188" height="52" rx="26" fill="#c45a3c" stroke="#5a1f12" stroke-width="6"/><path d="M34 18h110" stroke="#f0a584" stroke-width="7" stroke-linecap="round"/><path d="M60 44l8-10M100 44l8-10M140 44l8-10" stroke="#7a2c18" stroke-width="5" stroke-linecap="round"/></g></defs></svg>
+    <svg class="pl3" viewBox="0 0 240 160"><circle cx="120" cy="80" r="52" fill="#e58a6a"/><circle cx="100" cy="64" r="10" fill="#c45a3c"/><circle cx="140" cy="98" r="14" fill="#c45a3c"/><use href="#sg" transform="translate(10 62) scale(1.1 .6)"/></svg>
+    <svg class="sl" viewBox="0 0 1600 900" preserveAspectRatio="none">
+      <g stroke="#5a1f12" stroke-width="8"><rect x="-200" y="520" width="900" height="520" rx="260" fill="#a8452c"/><rect x="620" y="470" width="760" height="560" rx="280" fill="#b5503a"/><rect x="1180" y="560" width="700" height="480" rx="240" fill="#a8452c"/>
+      <rect x="-300" y="690" width="1100" height="420" rx="210" fill="#c45a3c"/><rect x="700" y="720" width="1200" height="420" rx="210" fill="#cf6a48"/></g>
+      <g stroke="#f0a584" stroke-width="14" stroke-linecap="round" fill="none"><path d="M40 560q200-30 400 0M800 510q170-28 340 0M-60 730q260-30 520 0M960 760q300-30 600 0"/></g>
+    </svg>
+    <svg class="it" style="left:8vw;top:14vh;width:20vmin;--r:-20deg;--t:7s" viewBox="-10 0 220 60"><use href="#sg"/></svg>
+    <svg class="it" style="left:38vw;top:30vh;width:15vmin;--r:28deg;--t:9s" viewBox="-10 0 220 60"><use href="#sg"/></svg>
+    <svg class="it" style="left:58vw;top:10vh;width:18vmin;--r:12deg;--t:8s" viewBox="-10 0 220 60"><use href="#sg"/></svg>
+    <svg class="it" style="left:22vw;top:42vh;width:13vmin;--r:-36deg;--t:6.5s" viewBox="-10 0 220 60"><use href="#sg"/></svg>
+    <svg class="it" style="left:80vw;top:40vh;width:16vmin;--r:40deg;--t:10s" viewBox="-10 0 220 60"><use href="#sg"/></svg>
+    <div class="ttl">JOHNSONVILLE</div>
+  </div>
   <div id="west">
     <div class="sun"></div>
     <svg class="pl" viewBox="0 0 200 120"><ellipse cx="100" cy="60" rx="92" ry="20" fill="none" stroke="#ffe9b0" stroke-width="5" opacity=".8"/><circle cx="100" cy="60" r="42" fill="#f6c77a"/><path d="M8 60a92 20 0 0 0 184 0" fill="none" stroke="#ffe9b0" stroke-width="5"/></svg>
@@ -307,7 +331,7 @@ function fire(i){if(i==null||shot.includes(i))return;const el=T[i],r=el.querySel
   el.style.setProperty('--rot',(Math.random()<.5?-1:1)*(300+Math.random()*300)+'deg');el.style.transitionDelay='';el.classList.add('dead');
   shot.push(i);$('#left').textContent=CEOS.length-shot.length;lock();upd();
   if(shot.length===CEOS.length)setTimeout(clear,500)},110)}
-function undo(){if(['flight','approach','landed','law','smash','rule2','dark','s2','s3','s3v','s3w','s4','s4j','s4d','s4v'].includes(phase))return gate();if(phase==='gate'){showV(bg);$('#bugT').textContent='LEN GREEN TV · LAUNCH PAD'}auto.forEach(clearTimeout);auto=[];shot.forEach(i=>T[i].classList.remove('dead'));shot=[];$('#left').textContent=CEOS.length;$('#meme').classList.remove('on');warn();setP('standby');lock()}
+function undo(){if(['flight','approach','landed','law','smash','rule2','dark','s2','s3','s3v','s3w','s4','s4j','s4d','s4v','s5','s5p'].includes(phase))return gate();if(phase==='gate'){showV(bg);$('#bugT').textContent='LEN GREEN TV · LAUNCH PAD'}auto.forEach(clearTimeout);auto=[];shot.forEach(i=>T[i].classList.remove('dead'));shot=[];$('#left').textContent=CEOS.length;$('#meme').classList.remove('on');warn();setP('standby');lock()}
 function warn(){$('#warnT').textContent='WARNING';$('#warnM').textContent='Asteroid field ahead · objects appear to have LinkedIn profiles'}
 function clear(){if(phase!=='field')return;auto.push(setTimeout(()=>{if(phase==='clear')gate()},1800));setP('clear');S.win();const m=$('#meme');m.innerHTML='PATH CLEARED';m.classList.remove('on');void m.offsetWidth;m.classList.add('on');$('#warnT').textContent='NOW BOARDING';$('#warnM').textContent='Flight LG 5000 to the Universe of Len Green · everyone, board the plane'}
 /* ===== boarding → 3-second flight → scene 1 ===== */
@@ -343,6 +367,7 @@ let noV=false,noL=false;vV.addEventListener('error',()=>noV=true);vL.addEventLis
 function slot(on,t){const e=$('#slot');e.classList.toggle('on',on);if(on)e.innerHTML=t}
 const MORE=['MORE MONEY','MORE SHELF SPACE','MORE ADS'];let more=0;
 function scene4(){setP('s4');showV(null);const w=$('#warp');w.innerHTML='<i></i><b></b>';const t=A().currentTime;noi(2.6,.25,t,{t:'bandpass',f:500});osc('sine',90,420,2.6,.25,t);auto.push(setTimeout(()=>{if(phase==='s4')jungle()},2600))}
+function scene5(){setP('s5');vL.pause();slot(false);showV(null);$('#warp').innerHTML='<i></i><b></b>';const t=A().currentTime;noi(2.6,.25,t,{t:'bandpass',f:500});osc('sine',90,420,2.6,.25,t);auto.push(setTimeout(()=>{if(phase==='s5')setP('s5p')},2600))}
 function jungle(){more=0;meme('');setP('s4j')}
 function shout(){meme(MORE[more++]);const t=A().currentTime;osc('sawtooth',110,70,.35,.5,t);noi(.3,.5,t,{t:'lowpass',f:400})}
 function dime(){meme('');setP('s4d')}
@@ -358,10 +383,10 @@ function dark(){setP('dark');const t=A().currentTime;osc('sawtooth',220,30,1.2,.
  if(phase==='approach'){tApp+=1/60;const p=Math.min(1,tApp/24);const alt=300+11700*Math.pow(1-p,2)+(p>=1?Math.sin(now/400)*6:0);$('#alt').textContent=(Math.round(alt/10)*10).toLocaleString('en-US');let k=-1;CC.forEach((c,i)=>{if(tApp>=c[0])k=i});if(k!==ccI){ccI=k;cc(k>=0?CC[k][1]:'')}}
  requestAnimationFrame(tick)})(performance.now());
 function next(){
- if(phase==='clear')return gate();if(phase==='gate')return flight();if(phase==='approach')return land(false);if(phase==='landed')return law();if(phase==='law')return smash();if(phase==='smash')return rule2();if(phase==='rule2')return dark();if(phase==='dark')return scene2();if(phase==='s2')return scene3();if(phase==='s3')return clip();if(phase==='s3v')return welcome();if(phase==='s3w')return scene4();if(phase==='s4')return jungle();if(phase==='s4j')return more<MORE.length?shout():dime();if(phase==='s4d')return lgrac();
+ if(phase==='clear')return gate();if(phase==='gate')return flight();if(phase==='approach')return land(false);if(phase==='landed')return law();if(phase==='law')return smash();if(phase==='smash')return rule2();if(phase==='rule2')return dark();if(phase==='dark')return scene2();if(phase==='s2')return scene3();if(phase==='s3')return clip();if(phase==='s3v')return welcome();if(phase==='s3w')return scene4();if(phase==='s4')return jungle();if(phase==='s4j')return more<MORE.length?shout():dime();if(phase==='s4d')return lgrac();if(phase==='s4v')return scene5();if(phase==='s5')return setP('s5p');
  if(phase==='cover'){A();prime();bg.play().catch(()=>{});[vG,vA,vH,vC,vK,vP,vV,vL].forEach(v=>{const m=v.muted;v.muted=true;v.play().then(()=>{v.pause();v.currentTime=0;v.muted=m}).catch(()=>{v.muted=m})});if(document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});$('#covc').textContent='READY';setP('standby')}
  else if(phase==='standby'){if(!tRun&&tLeft===LIMIT){tRun=true;tPrev=performance.now()}setP('field');auto.push(setTimeout(lock,650));order.forEach((t,n)=>auto.push(setTimeout(()=>fire(t),START+n*GAP)))}}
-function upd(){const n=CEOS.length-shot.length;$('#hN').textContent={cover:'Click the screen once to start',standby:'PRESS → ONCE when Nandika raises the gun. TIMER STARTS. They fall by themselves in 5 seconds.',field:`Running by itself…  (${n} left)`,clear:'Astronaut 1: “Path cleared. Everyone, board the plane.”',gate:'Camera pushes in on the rocket.  PRESS → right after Astronaut 1: “…board the plane.”  (helicopter ready)',flight:'LIFTOFF (4 s), then Mission Control starts by itself. HELICOPTER TAKES OFF NOW',approach:'PRESS → the instant the helicopter touches the floor   (X if it crashes)',landed:'ON THE PLANET.  PRESS → as Astronaut 2 says “First rule of this universe…”',law:'PRESS → the instant the TV is hit',smash:'PRESS → as Astronaut 3 says “Second…”',rule2:'PRESS → THE INSTANT THE ROOM LIGHTS GO OFF',dark:'BLACK · flashlight bit.  PRESS → when the room lights come back ON (scene 2)',s2:'SCENE 2 · Astronaut 4 speaks.  PRESS → after “…drinking at Rogers tonight.”',s3:'Flying to the next planet (3 s), then the Schlesinger video starts by itself',s3v:'SCHLESINGER VIDEO (10 s) → “obvious…” beat builds.  PRESS → ON THE DROP (Old Town Road)',s3w:'WELCOME, NITROGEN · pony trots across the room.  PRESS → as Astronaut 1 says “…it’s not just horses…”',s4:'Flying to the next planet (3 s)',s4j:'JUNGLE PLANET · Gorilla bursts in.  PRESS → on each shout: MORE MONEY / MORE SHELF SPACE / MORE ADS.  4th PRESS → as Astronaut 2 says “In this universe, we make our mistakes…”',s4d:'SOMEONE ELSE’S DIME.  PRESS → right after the line (LGRAC video)',s4v:'LGRAC VIDEO (12 s)'}[phase]+'\n'}
+function upd(){const n=CEOS.length-shot.length;$('#hN').textContent={cover:'Click the screen once to start',standby:'PRESS → ONCE when Nandika raises the gun. TIMER STARTS. They fall by themselves in 5 seconds.',field:`Running by itself…  (${n} left)`,clear:'Astronaut 1: “Path cleared. Everyone, board the plane.”',gate:'Camera pushes in on the rocket.  PRESS → right after Astronaut 1: “…board the plane.”  (helicopter ready)',flight:'LIFTOFF (4 s), then Mission Control starts by itself. HELICOPTER TAKES OFF NOW',approach:'PRESS → the instant the helicopter touches the floor   (X if it crashes)',landed:'ON THE PLANET.  PRESS → as Astronaut 2 says “First rule of this universe…”',law:'PRESS → the instant the TV is hit',smash:'PRESS → as Astronaut 3 says “Second…”',rule2:'PRESS → THE INSTANT THE ROOM LIGHTS GO OFF',dark:'BLACK · flashlight bit.  PRESS → when the room lights come back ON (scene 2)',s2:'SCENE 2 · Astronaut 4 speaks.  PRESS → after “…drinking at Rogers tonight.”',s3:'Flying to the next planet (3 s), then the Schlesinger video starts by itself',s3v:'SCHLESINGER VIDEO (10 s) → “obvious…” beat builds.  PRESS → ON THE DROP (Old Town Road)',s3w:'WELCOME, NITROGEN · pony trots across the room.  PRESS → as Astronaut 1 says “…it’s not just horses…”',s4:'Flying to the next planet (3 s)',s4j:'JUNGLE PLANET · Gorilla bursts in.  PRESS → on each shout: MORE MONEY / MORE SHELF SPACE / MORE ADS.  4th PRESS → as Astronaut 2 says “In this universe, we make our mistakes…”',s4d:'SOMEONE ELSE’S DIME.  PRESS → right after the line (LGRAC video)',s4v:'LGRAC VIDEO (12 s).  PRESS → when it ends, as Astronaut 2 says “And Johnsonville…”',s5:'Flying to the next planet (3 s)',s5p:'SAUSAGE PLANET · Johnsonville scene. Stay here until the sausages are thrown.'}[phase]+'\n'}
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
  if(['arrowright',' ','enter','l','pagedown'].includes(k)){e.preventDefault();next()}
  else if(['arrowleft','backspace','pageup'].includes(k)){e.preventDefault();undo()}
